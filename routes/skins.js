@@ -1,7 +1,6 @@
 
-import bcrypt from 'bcryptjs';
-import rateLimit from 'express-rate-limit';
-
+const bcrypt = require('bcryptjs');
+const { rateLimit } = require('express-rate-limit');
 const express = require('express');
 const db = require('../config/db');
 const router = express.Router();
@@ -103,3 +102,6 @@ router.post('/login', login_limit, async (req, res, next) => {
     res.redirect('/');
   } catch (err) { next(err); }
 });
+
+
+module.exports = router;

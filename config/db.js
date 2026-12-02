@@ -1,11 +1,11 @@
-import 'dotenv/config';
-import mysql from "mysql2/promise";
+require('dotenv').config();
+const mysql = require('mysql2');
 
-const conn = await mysql.createConnection({
-   host: process.env.DB-HOST,
-   user: process.env.DB-USER,
-   password: process.env.DB-PASSWORD,
-   database: process.env.DB-NAME,
+const conn = mysql.createConnection({
+   host: process.env.DB_HOST,
+   user: process.env.DB_USER,
+   password: process.env.DB_PASSWORD,
+   database: process.env.DB_NAME,
 });
 
 conn.close();
