@@ -1,14 +1,13 @@
 CREATE DATABASE IF NOT EXISTS valorant_skin_store CHARACTER SET utf8mb4;
 USE valorant_skin_store;
-CREATE DATABASE IF NOT EXISTS valorant_skin_store;
 
 
-DROP TABLE IF EXISTS coupon;
 DROP TABLE IF EXISTS review;
 DROP TABLE IF EXISTS shipment;
 DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS cart_item;
 DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS coupon;
 DROP TABLE IF EXISTS address;
 DROP TABLE IF EXISTS skin;
 DROP TABLE IF EXISTS customer;
@@ -17,8 +16,8 @@ CREATE TABLE customer (
    custId INTEGER AUTO_INCREMENT PRIMARY KEY,
    custName VARCHAR(200) NOT NULL,
    password VARCHAR(255) NOT NULL,
-   email VARCHAR(100) NOT NULL,
-   phone VARCHAR(12) NOT NULL,
+   email VARCHAR(100) NOT NULL UNIQUE,
+   phone VARCHAR(12) NOT NULL UNIQUE,
    acceptsNotifications BOOLEAN NOT NULL DEFAULT 0,
    createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -59,7 +58,14 @@ CREATE TABLE cart_item (
    FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 );
- 
+
+CREATE TABLE coupon (
+   couponId INTEGER AUTO_INCREMENT PRIMARY KEY,
+   code VARCHAR(30) NOT NULL UNIQUE,
+   discountPercent TINYINT NOT NULL CHECK (discountPercent BETWEEN 1 AND 100),
+   expiresAt DATETIME NOT NULL
+);
+
 CREATE TABLE orders (
    orderId INTEGER AUTO_INCREMENT PRIMARY KEY,
    custId INTEGER NOT NULL,
@@ -103,12 +109,7 @@ CREATE TABLE review (
    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 );
 
-CREATE TABLE coupon (
-   couponId INTEGER AUTO_INCREMENT PRIMARY KEY,
-   code VARCHAR(30) NOT NULL UNIQUE,
-   discountPercent TINYINT NOT NULL CHECK (discountPercent BETWEEN 1 AND 100),
-   expiresAt DATETIME NOT NULL
-);
+
 
 -- creating five initial users
 INSERT INTO customer(custName, password, email, phone) VALUES
@@ -126,7 +127,7 @@ INSERT INTO address(custId, houseNumber, street, landmark, cityName, regionName,
     (4, 12, 'Biryani Street', 'BTM Water Tank', 'Bengaluru', 'Karnataka', 'IN', '578739'),
     (5, 42, 'Heavens Highway', 'Twin Towers', 'Istanbul', 'Turkiye', 'TR', '629537');
 
---- creating skins
+-- creating skins
 INSERT INTO skin(skinName, category, weaponName, radianites, description, rating, stock, imageOne, imageTwo, imageThree) VALUES
     ('Bubblegum Deathwish Chainsaw', 'Melee', 'Melee', 4350, 'A loud pink and blue chainsaw that looks like candy but sounds like trouble.', 0, 50, '/images/bubblegum.png', '/images/bubblegum2.png', '/images/bubblegum3.png'),
     ('Oni Claw', 'Melee', 'Melee', 3200, 'Dark red and black claws inspired by the fierce Japanese Oni demon.', 0, 40, '/images/oniclaw.png', '/images/oniclaw2.png', '/images/oniclaw3.png'),
@@ -149,7 +150,7 @@ INSERT INTO skin(skinName, category, weaponName, radianites, description, rating
     ('Mystbloom Ares', 'Primary', 'Ares', 2400, 'Flowers wrapped in drifting purple mist, pretty and mysterious.', 0, 50, '/images/ares.png', '/images/ares2.png', '/images/ares3.png'),
     ('Dolmir''s Revenge Odin', 'Primary', 'Odin', 2800, 'Dark, angry and full of fire, like a creature breaking free.', 0, 100, '/images/odin.png', '/images/odin2.png', '/images/odin3.png');
 
---- creating reviews for initialized skins
+-- creating reviews for initialized skins
 INSERT INTO review (stars, comment, custId, skinId) VALUES
 (3, 'It looks pretty fire but the animation could be smoother :/', 4, 1),
 (5, 'ABSOLUTELY BEAUTIFUL ❤️❤️❤️', 1, 1),
@@ -172,3 +173,10 @@ INSERT INTO review (stars, comment, custId, skinId) VALUES
 (2, 'I can make a better design with my eyes closed & my hands tied 🤦🏼‍♀️', 1, 11),
 (1, 'Ew. Dont tell me the designers get paid to make junk like this....', 2, 12),
 (4, 'My all-time favourite is the ice variant!!! I would sell my soul to eat it.', 4, 12);
+
+
+-- creating coupons (EXPIRED50 expired on purpose to test coupon validation)
+INSERT INTO coupon (code, discountPercent, expiresAt) VALUES
+    ('WELCOME10', 10, '2027-12-31 23:59:59'),
+    ('SKIN20', 20, '2027-12-31 23:59:59'),
+    ('EXPIRED50', 50, '2025-05-01 00:00:00');
