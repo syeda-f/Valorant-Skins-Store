@@ -20,5 +20,5 @@ app.use((e, req, res, next) => {
   res.status(500).send('Something went wrong or broke!!');
 });
 
-const port = process.env.PORT || 3000; //use the port from the .env file or default to 3000
+const port = process.env.PORT 
 app.listen(port, () => console.log(`Running at http://localhost:${port}`));

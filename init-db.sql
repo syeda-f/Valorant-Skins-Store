@@ -1,17 +1,22 @@
-DROP TABLE IF EXISTS customer;
-DROP TABLE IF EXISTS address;
-DROP TABLE IF EXISTS skin;
+CREATE DATABASE IF NOT EXISTS valorant_skin_store CHARACTER SET utf8mb4;
+USE valorant_skin_store;
+CREATE DATABASE IF NOT EXISTS valorant_skin_store
+
+
+DROP TABLE IF EXISTS coupon;
+DROP TABLE IF EXISTS review;
+DROP TABLE IF EXISTS shipment;
+DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS cart_item;
 DROP TABLE IF EXISTS orders;
-DROP TABLE IF EXISTS order_item;
-DROP TABLE IF EXISTS shipment;
-DROP TABLE IF EXISTS review;
-DROP TABLE IF EXISTS coupon;
+DROP TABLE IF EXISTS address;
+DROP TABLE IF EXISTS skin;
+DROP TABLE IF EXISTS customer;
 
 CREATE TABLE customer (
    custId INTEGER AUTO_INCREMENT PRIMARY KEY,
    custName VARCHAR(200) NOT NULL,
-   password CHAR(60) NOT NULL,
+   password VARCHAR(255) NOT NULL,
    email VARCHAR(100) NOT NULL,
    phone VARCHAR(12) NOT NULL,
    acceptsNotifications BOOLEAN NOT NULL DEFAULT 0,
@@ -38,7 +43,7 @@ CREATE TABLE skin (
    weaponName ENUM('Melee', 'Classic', 'Shorty', 'Frenzy', 'Ghost', 'Sheriff', 'Stinger', 'Spectre', 'Bulldog', 'Bucky', 'Judge', 'Vandal', 'Phantom', 'Guardian', 'Operator', 'Marshal', 'Warden', 'Ares', 'Odin') NOT NULL,
    radianites INTEGER NOT NULL,
    description TEXT NOT NULL,
-   rating INTEGER NOT NULL DEFAULT 0,
+   rating DECIMAL(2,1) NOT NULL DEFAULT 0,
    stock INTEGER NOT NULL DEFAULT 0,
    imageOne VARCHAR(300) NOT NULL,
    imageTwo VARCHAR(300) NOT NULL,
@@ -59,7 +64,7 @@ CREATE TABLE orders (
    orderId INTEGER AUTO_INCREMENT PRIMARY KEY,
    custId INTEGER NOT NULL,
    total INTEGER NOT NULL,
-   paymentType ENUM('cash', 'card', 'kidney', 'kalakhand', 'biryani'),
+   paymentType ENUM('cash', 'card', 'kidney', 'kalakhand', 'biryani') NOT NULL,
    deliveryType ENUM('delivery', 'pickup', 'helicopter') NOT NULL DEFAULT 'delivery',
    placedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
    FOREIGN KEY (custId) REFERENCES customer(custId)
@@ -86,12 +91,12 @@ CREATE TABLE shipment (
 
 CREATE TABLE review (
    reviewId INTEGER AUTO_INCREMENT PRIMARY KEY,
-   stars ENUM('0', '1', '2', '3', '4', '5') NOT NULL,
+   stars TINYINT NOT NULL CHECK (stars BETWEEN 0 AND 5), 
    comment TEXT NOT NULL,
    custId INTEGER NOT NULL,
    skinId INTEGER NOT NULL,
    createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-   FOREIGN KEY (custId) REFERENCES customer(custId),
+   FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 );
 
@@ -106,11 +111,11 @@ CREATE TABLE coupon (
 
 -- creating four initial users
 INSERT INTO customer(custName, password, email, phone) VALUES
-    ('Zizi', 'iLoveEcomm123$', 'zizi@gmail.com', '962345678321'),
-    ('Bread', 'frenchfriesontop123@', 'panadera67@gmail.com', '967676767676'),
-    ('Windi', 'bottomFragger67&', 'windthelvp@gmail.com', '912345678908'),
-    ('Kakdi', 'bangaloreForever67#', 'jacob@gmail.com', '965826450263'),
-    ('Bhindi', 'mEoWmEoW67*', 'pawesomecat@gmail.com', '954185273543');
+    ('Zizi', '$2b$11$.zjoHooTE1kajkV6FN9zkO/r3dUaHo/3c.DKv.hLG57u3Dclnt0x2', 'zizi@gmail.com', '962345678321'),
+    ('Bread', '$2b$11$Qe5VSiPD7uXKRJ4K3dWw1uwx1jtA3w0FOklcLonx4SzGOlqtl51v6', 'panadera67@gmail.com', '967676767676'),
+    ('Windi', '$2b$11$VteU7uERAVBkR6IECMLPTuYA/HoGLhs/ZpZLwYREwDuKsUg/cEj0e', 'windthelvp@gmail.com', '912345678908'),
+    ('Kakdi', '$2b$11$f9u1aTQk9c4CnEODj9FO8OZCioN7n6DhyzFETdsuUnbYdSLnThl3q', 'jacob@gmail.com', '965826450263'),
+    ('Bhindi', '$2b$11$giI0GxDbIcoZlQN/41DNf.CyQgdTq.bkbZ18S5lNzN1Ai8Y/ABi3W, 'pawesomecat@gmail.com', '954185273543');
 
 -- creating addresses for the initial users
 INSERT INTO address(custId, houseNumber, street, landmark, cityName, regionName, countryCode, postalCode) VALUES

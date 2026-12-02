@@ -61,7 +61,7 @@ const login_limit = rateLimit({
   handler: (req, res) =>
     res.status(429).render('login', {
       title: 'Log In',
-      errors: ['Too many failed attempts! Try again in 17 minutes.'],
+      errors: ['Too many failed attempts!!! Please try again in 17 minutes.'],
       values: {},
     }),
 });
