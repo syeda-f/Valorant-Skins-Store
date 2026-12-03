@@ -1,10 +1,24 @@
-
 const bcrypt = require('bcryptjs');
 const { rateLimit } = require('express-rate-limit');
 const express = require('express');
 const db = require('../config/db');
 const router = express.Router();
 
+//route to render the home page
+router.get('/', (req, res) => {
+  res.render('home', { title: 'Home' });
+});
+
+//route to get all skins
+router.get('/', async (req, res) => {
+  try{
+    const [rows] = await db.query('SELECT * FROM skin ORDER BY skinId DESC');
+    res.json(rows);
+  } catch(e) { 
+      next(e)
+      e.message;
+  }
+});
 
 //function to get all distinct categories from the skin table
 async function getCategories() {
@@ -102,6 +116,7 @@ router.post('/login', login_limit, async (req, res, next) => {
     res.redirect('/');
   } catch (err) { next(err); }
 });
+
 
 
 module.exports = router;

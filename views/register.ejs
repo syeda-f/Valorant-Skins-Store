@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <title>Register</title>
+</head>
+
+<body> 
+
+    <%- include('partials/header') %>
+
+    <main>
+
+    <h1>Create an Account</h1>
+
+    <!-- Registration form -->
+    <form id="registerForm" action="/register" method="POST">
+
+        <p>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" maxlength="200" required>
+        </p>
+
+        <p>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required>
+        </p>
+
+        <p>
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" maxlength="60" required>
+        </p>
+
+        <p>
+            <label for="confirm_password">Confirm Password</label><br>
+            <input type="password" id="confirm_password" name="confirm_password" required>
+        </p>
+
+        <p>
+            <label for="phone">Phone No.</label><br>
+            <input type="tel" id="phone" name="phone" maxlength="12" required>
+        </p>
+
+        <p>
+            <label for="accepts_notif">Accept Notifications</label><br>
+            <input type="checkbox" id="accepts_notif" name="accepts_notif" required>
+        </p>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <!-- link to login page -->
+    <p>Already have an account? <a href="/login">Sign in</a></p>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>
