@@ -121,11 +121,11 @@ INSERT INTO customer(custName, password, email, phone) VALUES
 
 -- creating addresses for the initial users
 INSERT INTO address(custId, houseNumber, street, landmark, cityName, regionName, countryCode, postalCode) VALUES
-    (1, 76, 'Kabsa Street', 'Naval Base', 'Al-Jubail', 'Eastern Province', 'SA', '57676767'),
-    (2, 89, '7 Tombs Road', 'Golconda Fort', 'Gachibowli', 'Hyderabad', 'IN', '55672174'),
-    (3, 36, 'Azad Kashmir Street', 'Rawal Lake', 'Rawalpindi', 'Punjab', 'PK', '56789962'),
-    (4, 12, 'Biryani Street', 'BTM Water Tank', 'Bengaluru', 'Karnataka', 'IN', '578739'),
-    (5, 42, 'Heavens Highway', 'Twin Towers', 'Istanbul', 'Turkiye', 'TR', '629537');
+   (1, 76, 'Kabsa Street', 'Naval Base', 'Al-Jubail', 'Eastern Province', 'SA', '57676767'),
+   (2, 89, '7 Tombs Road', 'Golconda Fort', 'Gachibowli', 'Hyderabad', 'IN', '55672174'),
+   (3, 36, 'Azad Kashmir Street', 'Rawal Lake', 'Rawalpindi', 'Punjab', 'PK', '56789962'),
+   (4, 12, 'Biryani Street', 'BTM Water Tank', 'Bengaluru', 'Karnataka', 'IN', '578739'),
+   (5, 42, 'Heavens Highway', 'Twin Towers', 'Istanbul', 'Turkiye', 'TR', '629537');
 
 -- creating skins
 INSERT INTO skin(skinName, category, weaponName, radianites, description, rating, stock, imageOne, imageTwo, imageThree) VALUES
