@@ -20,7 +20,12 @@ router.get('/api/skins', async (req, res) => {
   }
 });
 
-//route to get skin details
+//route to render the product page
+router.get('/product/:id', (req, res) => {
+  res.render('product');
+});
+
+//route to get skin details, reviews & login status in JSON format for the product page
 router.get('/api/skins/:id', async (req, res, next) => {
   try {
     const [rows] = await db.query('SELECT * FROM skin WHERE skinId = ?', [req.params.id]);
