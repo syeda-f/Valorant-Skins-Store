@@ -11,7 +11,7 @@ async function loadSkins() {
                 if (s) {
                     html += `
                 <td>
-                    <a href="/products?id=${s.skinId}">
+                    <a href="/product?id=${s.skinId}">
                         <img src="${s.imageOne}" alt="${s.skinName}" style="width: 100px; height: auto;">
                     </a>
                     ${s.skinName}
