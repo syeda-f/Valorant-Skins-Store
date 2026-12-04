@@ -1,15 +1,7 @@
 
 const mysql = require('mysql2');
 
-// testing
-console.log('db config testing', {
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  user: process.env.DB_USER,
-  db: process.env.DB_NAME,
-});
-
-const conn = mysql.createConnection({
+const conn = mysql.createPool({
    host: process.env.DB_HOST,
    user: process.env.DB_USER,
    password: process.env.DB_PASSWORD,
@@ -17,4 +9,5 @@ const conn = mysql.createConnection({
    port: Number(process.env.DB_PORT)
 });
 
-conn.close();
+//conn.close();
+module.exports = conn.promise();

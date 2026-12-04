@@ -59,7 +59,12 @@ router.get('/about', (req, res) => {
 
 //route to render the contact page
 router.get('/contact', (req, res) => {
-  res.render('contact', { title: 'Contact Us' });
+  res.render('contact', { title: 'Contact Us', sent: false });
+});
+
+//route to handle contact form submission
+router.post('/contact', (req, res) => {
+  res.render('contact', { title: 'Contact Us', sent: true });
 });
 
 //route to render the FAQ page
