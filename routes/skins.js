@@ -20,6 +20,7 @@ router.get('/api/skins', async (req, res) => {
   }
 });
 
+//route to get skin details
 router.get('/api/skins/:id', async (req, res, next) => {
   try {
     const [rows] = await db.query('SELECT * FROM skin WHERE skinId = ?', [req.params.id]);
@@ -31,6 +32,7 @@ router.get('/api/skins/:id', async (req, res, next) => {
     next(e);
   }
 });
+
 
 //function to get all distinct categories from the skin table
 async function getCategories() {
