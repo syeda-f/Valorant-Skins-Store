@@ -10,13 +10,25 @@ router.get('/', (req, res) => {
 });
 
 //route to get all skins
-router.get('/', async (req, res) => {
+router.get('/api/skins', async (req, res) => {
   try{
     const [rows] = await db.query('SELECT * FROM skin ORDER BY skinId DESC');
     res.json(rows);
   } catch(e) { 
       next(e)
       e.message;
+  }
+});
+
+router.get('/api/skins/:id', async (req, res, next) => {
+  try {
+    const [rows] = await db.query('SELECT * FROM skin WHERE skinId = ?', [req.params.id]);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Skin not found' });
+    }
+    res.json(rows[0]);
+  } catch (e) {
+    next(e);
   }
 });
 
