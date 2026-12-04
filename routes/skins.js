@@ -21,7 +21,7 @@ router.get('/api/skins', async (req, res) => {
 });
 
 //route to render the product page
-router.get('/product/:id', (req, res) => {
+router.get('/product', (req, res) => {
   res.render('product');
 });
 

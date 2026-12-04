@@ -1,7 +1,6 @@
 CREATE DATABASE IF NOT EXISTS valorant_skin_store CHARACTER SET utf8mb4;
 USE valorant_skin_store;
 
-
 DROP TABLE IF EXISTS review;
 DROP TABLE IF EXISTS shipment;
 DROP TABLE IF EXISTS order_item;
