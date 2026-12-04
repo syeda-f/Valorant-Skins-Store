@@ -11,33 +11,25 @@
     <p><a href="/">Back to the store</a></p>
   <% } else { %>
 
-    <% if (errors_list.length > 0) { %>
-      <ul>
-        <% for (var i=0; i < errors_list.length; i++) { %>
-          <li><%= errors_list[i] %></li>
-        <% } %>
-      </ul>
-    <% } %>
-
     <form action="/contact" method="POST">
       <p>
         <label for="name">Name</label><br>
-        <input type="text" id="name" name="name" value="<%= values.name || '' %>" required>
+        <input type="text" id="name" name="name" required>
       </p>
 
       <p>
         <label for="email">Email</label><br>
-        <input type="email" id="email" name="email" value="<%= values.email || '' %>" required>
+        <input type="email" id="email" name="email" required>
       </p>
 
       <p>
         <label for="subject">Subject</label><br>
-        <input type="text" id="subject" name="subject" value="<%= values.subject || '' %>" required>
+        <input type="text" id="subject" name="subject" required>
       </p>
 
       <p>
         <label for="message">Message</label><br>
-        <textarea id="message" name="message" rows="6" cols="40" required><%= values.message || '' %></textarea>
+        <textarea id="message" name="message" rows="6" cols="40" required></textarea>
       </p>
 
       <button type="submit">Send message</button>
