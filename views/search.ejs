@@ -1,45 +1,47 @@
-
-
-
 <%- include('partials/header') %>
 
-<h1>Search results for "<%= q %>"</h1>
-<p><%= skins.length %> skin(s) found</p> <!-- check if matching skins are found and display the number of skins found -->
+<h1>Search results<%= q ? ' for "' + q + '"' : '' %></h1>
+
+<p id="resultCount"><%= skins.length %> skin(s) found</p> <!-- display the number of matching skins found -->
 
 <!-- category filter links -->
 <p>
   Category:
   <a href="/search?q=<%= encodeURIComponent(q) %>">All</a>
-  <% var categories = ['Melee', 'Sidearms', 'Primary']; %>
-  <% for (var i=0; i < categories.length; i++) { %>
+  <% for (var i = 0; i < categories.length; i++) { %>
     <% var c = categories[i]; %>
-    | <a href="/search?q=<%= encodeURIComponent(q) %>&category=<%= c %>"><%= c %></a>
+    | <a href="/search?q=<%= encodeURIComponent(q) %>&category=<%= encodeURIComponent(c) %>"><%= c %></a>
   <% } %>
   <% if (category) { %> (showing: <%= category %>)<% } %>
+  | <label><input type="checkbox" id="inStockOnly"> In stock only</label>
 </p>
 
 <!-- display the search results -->
-<% if (skins.length === 0) { %>
-  <p>No skins found :() <a href="/">Browse all the skins</a></p>
-<% } else { %>
-  <% for (var j=0; j < skins.length; j++) { %>
-    <% var s = skins[j]; %>
-    
-    <!-- display each skin's details -->
-    <div>
-      <a href="/product/<%= s.skinId %>">
-        <img src="<%= s.imageOne %>" alt="<%= s.skinName %>" width="200">
-        <h3><%= s.skinName %></h3>
-      </a>
-      <p><%= s.weaponName %> · <%= s.category %></p>
-      <p><%= s.description %></p>
-      <p><strong><%= s.radianites %> VP</strong></p>
-      <p>
-        <% if (s.stock === 0) { %>Sold out<% } else { %>In stock: <%= s.stock %><% } %>
-        | Rating: <%= s.rating %> / 5
-      </p>
-    </div>
+<div id="results">
+  <% if (skins.length === 0) { %>
+    <p>No skins found :( <a href="/">Browse all the skins</a></p>
+  <% } else { %>
+    <% for (var j = 0; j < skins.length; j++) { %>
+      <% var s = skins[j]; %>
+
+      <!-- display each skin's details -->
+      <div class="skin-card" data-stock="<%= s.stock %>">
+        <a href="/product/<%= s.skinId %>">
+          <img src="<%= s.imageOne %>" alt="<%= s.skinName %>" width="200">
+          <h3><%= s.skinName %></h3>
+        </a>
+        <p><%= s.weaponName %> · <%= s.category %></p>
+        <p><%= s.description %></p>
+        <p><strong><%= s.radianites %> Radianites</strong></p>
+        <p>
+          <% if (s.stock === 0) { %>Sold out<% } else { %>In stock: <%= s.stock %><% } %>
+          | Rating: <%= s.rating %> / 5
+        </p>
+      </div>
+    <% } %>
   <% } %>
-<% } %>
+</div>
+
+<script src="/js/search.js"></script>
 
 <%- include('partials/footer') %>

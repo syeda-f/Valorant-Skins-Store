@@ -10,29 +10,42 @@ router.get('/', (req, res) => {
 });
 
 //route to get all skins
-router.get('/api/skins', async (req, res) => {
+router.get('/api/skins', async (req, res, next) => {
   try{
     const [rows] = await db.query('SELECT * FROM skin ORDER BY skinId DESC');
     res.json(rows);
   } catch(e) { 
-      next(e)
-      e.message;
+      next(e);
   }
 });
 
 //route to render the product page
-router.get('/product', (req, res) => {
+router.get('/product/:id', (req, res) => {
   res.render('product');
 });
 
 //route to get skin details, reviews & login status in JSON format for the product page
 router.get('/api/skins/:id', async (req, res, next) => {
   try {
-    const [rows] = await db.query('SELECT * FROM skin WHERE skinId = ?', [req.params.id]);
+    const [rows] = await db.execute('SELECT * FROM skin WHERE skinId = ?', [req.params.id]);
     if (rows.length === 0) {
       return res.status(404).json({ error: 'Skin not found' });
     }
-    res.json(rows[0]);
+
+    const [reviews] = await db.execute(
+      `SELECT r.reviewId, r.stars, r.comment, r.createdAt, c.custName
+       FROM review r
+       JOIN customer c ON r.custId = c.custId
+       WHERE r.skinId = ?
+       ORDER BY r.createdAt DESC`,
+      [req.params.id]
+    );
+
+    res.json({
+      skin: rows[0],
+      reviews,
+      loggedIn: Boolean(req.session && req.session.user),
+    });
   } catch (e) {
     next(e);
   }
@@ -101,12 +114,110 @@ const login_limit = rateLimit({
       title: 'Log In',
       errors: ['Too many failed attempts!!! Please try again in 17 minutes.'],
       values: {},
+      flash: '',
     }),
+});
+
+//route to render the registration page
+router.get('/register', (req, res) => {
+  res.render('register', { title: 'Register', errors: [], values: {} });
+});
+
+router.post('/register', async (req, res, next) => {
+  try {
+    const custName = (req.body.name || '').trim();
+    const email = (req.body.email || '').trim().toLowerCase();
+    const password = req.body.password || '';
+    const confirm_password = req.body.confirm_password || '';
+    const phone = (req.body.phone || '').replace(/[\s-]/g, '');
+    const acceptsNotifications = req.body.accepts_notif ? 1 : 0;
+
+    // Address fields matching the `address` SQL table
+    const rawHouse = (req.body.houseNumber || '').trim();
+    const houseNumber = rawHouse === '' ? null : Number(rawHouse);
+    const street = (req.body.street || '').trim();
+    const landmark = (req.body.landmark || '').trim();
+    const cityName = (req.body.cityName || '').trim();
+    const regionName = (req.body.regionName || '').trim();
+    const countryCode = (req.body.countryCode || '').trim().toUpperCase();
+    const postalCode = (req.body.postalCode || '').trim();
+
+    const errors = [];
+    if (!custName) errors.push('Name is required.');
+    if (!email || !email.includes('@')) errors.push('Please enter a valid email address.');
+    if (password.length < 6) errors.push('Password must be at least 6 characters.');
+    if (password !== confirm_password) errors.push('Passwords do not match.');
+    if (!phone) errors.push('Phone number is required.');
+    if (rawHouse !== '' && Number.isNaN(houseNumber)) errors.push('House number must be a valid number.');
+    if (!street) errors.push('Street is required.');
+    if (!landmark) errors.push('Landmark is required.');
+    if (!cityName) errors.push('City is required.');
+    if (!regionName) errors.push('Region is required.');
+    if (countryCode.length !== 2) errors.push('Country code must be 2 characters (e.g., SA).');
+    if (!postalCode || postalCode.length > 8) errors.push('Postal code is required (max 8 characters).');
+
+    if (errors.length === 0) {
+      const [existing] = await db.execute(
+        'SELECT custId FROM customer WHERE email = ? OR phone = ?',
+        [email, phone]
+      );
+      if (existing.length > 0) {
+        errors.push('An account with that email or phone number already exists.');
+      }
+    }
+
+    if (errors.length > 0) {
+      return res.status(400).render('register', {
+        title: 'Register',
+        errors,
+        values: {
+          name: custName,
+          email,
+          phone,
+          houseNumber: rawHouse,
+          street,
+          landmark,
+          cityName,
+          regionName,
+          countryCode,
+          postalCode,
+          accepts_notif: acceptsNotifications,
+        },
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 11);
+
+    // 1. Insert customer
+    const [custResult] = await db.execute(
+      `INSERT INTO customer (custName, email, password, phone, acceptsNotifications)
+       VALUES (?, ?, ?, ?, ?)`,
+      [custName, email, hashedPassword, phone, acceptsNotifications]
+    );
+
+    const newCustId = custResult.insertId;
+
+    // 2. Insert address linked to the new custId
+    await db.execute(
+      `INSERT INTO address (custId, houseNumber, street, landmark, cityName, regionName, countryCode, postalCode)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [newCustId, houseNumber, street, landmark, cityName, regionName, countryCode, postalCode]
+    );
+
+    res.redirect('/login');
+  } catch (err) {
+    next(err);
+  }
 });
 
 //route to render the login page
 router.get('/login', (req, res) => {
-  res.render('login', { title: 'Log In', errors: [], values: {} });
+  res.render('login', {
+    title: 'Log In',
+    errors: [],
+    values: {},
+    flash: req.query.flash || '',
+  });
 });
 
 //route to handle login form submission with rate limiting
@@ -133,14 +244,26 @@ router.post('/login', login_limit, async (req, res, next) => {
         title: 'Log In',
         errors: ['Incorrect login details.'],
         values: { identifier },
+        flash: '',
       });
     }
 
-    // need to do (later, with sessions):
+    //save logged-in user in session
+    req.session.user = {
+      custId: rows[0].custId,
+      custName: rows[0].custName,
+    };
+
     res.redirect('/');
   } catch (err) { next(err); }
 });
 
+//route to log out
+router.get('/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.redirect('/');
+  });
+});
 
 
 module.exports = router;

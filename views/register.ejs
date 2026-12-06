@@ -2,60 +2,107 @@
 <html lang="en">
 
 <head>
-   <meta charset="UTF-8">
-   <title>Register</title>
+  <meta charset="UTF-8">
+  <title>Register</title>
 </head>
 
-<body> 
+<body>
 
-    <%- include('partials/header') %>
+  <%- include('partials/header') %>
 
-    <main>
-
+  <main>
     <h1>Create an Account</h1>
+
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+      <ul>
+        <% for (var i = 0; i < errors.length; i++) { %>
+          <li><%= errors[i] %></li>
+        <% } %>
+      </ul>
+    <% } %>
 
     <!-- Registration form -->
     <form id="registerForm" action="/register" method="POST">
 
-        <p>
-            <label for="name">Name</label><br>
-            <input type="text" id="name" name="name" maxlength="200" required>
-        </p>
+      <p>
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="name" maxlength="200" value="<%= typeof values !== 'undefined' ? (values.name || '') : '' %>" required>
+      </p>
 
-        <p>
-            <label for="email">Email</label><br>
-            <input type="email" id="email" name="email" required>
-        </p>
+      <p>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email" value="<%= typeof values !== 'undefined' ? (values.email || '') : '' %>" required>
+      </p>
 
-        <p>
-            <label for="password">Password</label><br>
-            <input type="password" id="password" name="password" maxlength="60" required>
-        </p>
+      <p>
+        <label for="password">Password</label><br>
+        <input type="password" id="password" name="password" maxlength="60" required>
+      </p>
 
-        <p>
-            <label for="confirm_password">Confirm Password</label><br>
-            <input type="password" id="confirm_password" name="confirm_password" required>
-        </p>
+      <p>
+        <label for="confirm_password">Confirm Password</label><br>
+        <input type="password" id="confirm_password" name="confirm_password" maxlength="60" required>
+      </p>
 
-        <p>
-            <label for="phone">Phone No.</label><br>
-            <input type="tel" id="phone" name="phone" maxlength="12" required>
-        </p>
+      <p>
+        <label for="phone">Phone No.</label><br>
+        <input type="tel" id="phone" name="phone" maxlength="12" value="<%= typeof values !== 'undefined' ? (values.phone || '') : '' %>" required>
+      </p>
 
-        <p>
-            <label for="accepts_notif">Accept Notifications</label><br>
-            <input type="checkbox" id="accepts_notif" name="accepts_notif" required>
-        </p>
+      <h3>Shipping Address</h3>
 
-        <button type="submit">Register</button>
+      <p>
+        <label for="houseNumber">House / Building No. (optional)</label><br>
+        <input type="number" id="houseNumber" name="houseNumber" value="<%= typeof values !== 'undefined' ? (values.houseNumber || '') : '' %>">
+      </p>
+
+      <p>
+        <label for="street">Street</label><br>
+        <input type="text" id="street" name="street" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.street || '') : '' %>" required>
+      </p>
+
+      <p>
+        <label for="landmark">Landmark</label><br>
+        <input type="text" id="landmark" name="landmark" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.landmark || '') : '' %>" required>
+      </p>
+
+      <p>
+        <label for="cityName">City</label><br>
+        <input type="text" id="cityName" name="cityName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.cityName || '') : '' %>" required>
+      </p>
+
+      <p>
+        <label for="regionName">Region / Province</label><br>
+        <input type="text" id="regionName" name="regionName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.regionName || '') : '' %>" required>
+      </p>
+
+      <p>
+        <label for="countryCode">Country Code (2 letters, e.g. SA)</label><br>
+        <input type="text" id="countryCode" name="countryCode" maxlength="2" value="<%= typeof values !== 'undefined' ? (values.countryCode || '') : '' %>" required>
+      </p>
+
+      <p>
+        <label for="postalCode">Postal Code</label><br>
+        <input type="text" id="postalCode" name="postalCode" maxlength="8" value="<%= typeof values !== 'undefined' ? (values.postalCode || '') : '' %>" required>
+      </p>
+
+      <p>
+        <label for="accepts_notif">
+          <input type="checkbox" id="accepts_notif" name="accepts_notif" <%= typeof values !== 'undefined' && values.accepts_notif ? 'checked' : '' %>>
+          Accept Notifications
+        </label>
+      </p>
+
+      <button type="submit">Register</button>
 
     </form>
 
-    <!-- link to login page -->
+    <!-- Link to login page -->
     <p>Already have an account? <a href="/login">Sign in</a></p>
-    </main>
+  </main>
 
-    <%- include('partials/footer') %>
-
+  <%- include('partials/footer') %>
+  <script src="/js/register.js"></script>
 </body>
+
 </html>

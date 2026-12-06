@@ -1,12 +1,33 @@
-<!-- (search bar, filter category(3), if logged off(login, registration), if logged in(user profile, cart)) -->
-
 <header>
-   <h1>TJ's Board Game Shop</h1>
-   <nav>
-      <ul>
-         <li><a href="/">Home</a></li>
-         <li><a href="/about">About</a></li>
-         <li><a href="/contact">Contact</a></li>
-      </ul>
-   </nav>
+  <h1><a href="/">Valorina</a></h1>
+
+  <form id="headerSearchForm" action="/search" method="GET">
+    <input type="text" id="headerSearchInput" name="q" placeholder="Search skins or weapons..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+    <select name="category">
+      <option value="">All Categories</option>
+      <option value="Melee" <%= typeof category !== 'undefined' && category === 'Melee' ? 'selected' : '' %>>Melee</option>
+      <option value="Sidearms" <%= typeof category !== 'undefined' && category === 'Sidearms' ? 'selected' : '' %>>Sidearms</option>
+      <option value="Primary" <%= typeof category !== 'undefined' && category === 'Primary' ? 'selected' : '' %>>Primary</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/search">Search</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/faq">FAQ</a></li>
+
+      <% if (typeof user !== 'undefined' && user) { %>
+        <li><a href="/account">Profile (<%= user.custName %>)</a></li>
+        <li><a href="/cart">Cart</a></li>
+        <li><a href="/logout">Log Out</a></li>
+      <% } else { %>
+        <li><a href="/login">Log In</a></li>
+        <li><a href="/register">Register</a></li>
+      <% } %>
+    </ul>
+  </nav>
 </header>

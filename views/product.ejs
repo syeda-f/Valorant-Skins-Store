@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html>
-    
-    <head>
-        <title id="title"></title>
-        <style id="style"></style>
-    </head>
-    
-    <body>
-        <div id="heading"></div>
-        <div id="details">Loading...</div>
-        <a href="/">Back to Home</a>
-        <script src="js/product.js"> </script>
-    </body>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title id="title">Product Details</title>
+  <style id="style"></style>
+</head>
+
+<body>
+
+  <%- include('partials/header') %>
+
+  <main>
+    <h1 id="heading"></h1>
+    <div id="details">Loading...</div>
+    <p><a href="/">Back to Home</a></p>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/product.js"></script>
+</body>
 
 </html>
