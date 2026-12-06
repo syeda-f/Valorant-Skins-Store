@@ -265,5 +265,40 @@ router.get('/logout', (req, res) => {
   });
 });
 
+//route to render the cart
+router.get('/cart', (req, res) => {
+  res.render('cart', { title: 'Cart' });
+});
+
+//route to get skin details, cart_items & login status in JSON format for the cart page
+// );
+//name radianites image stock quantity(with + -)
+router.get('/api/cart/:id', async (req, res, next) => {
+  try {
+    const [cart_item] = await db.execute(
+      `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity,
+      FROM cart_item c
+      JOIN skin s ON c.skinId = s.skinId
+      WHERE c.skinId = ?`,
+      [req.params.id]
+    );
+    res.json({
+      cart_item,
+      loggedIn: Boolean(req.session && req.session.user),
+    });
+  } catch (e) {
+    next(e);
+  }
+});
+
+// CREATE TABLE cart_item (
+//    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
+//    custId INTEGER NOT NULL,
+//    skinId INTEGER NOT NULL,
+//    quantity INTEGER NOT NULL DEFAULT 1,
+//    UNIQUE (custId, skinId),
+//    FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
+//    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
+// );
 
 module.exports = router;

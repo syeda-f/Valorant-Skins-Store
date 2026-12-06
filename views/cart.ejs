@@ -1,0 +1,30 @@
+<!-- Shopping Cart Page (/cart) - Separate from checkout, with update/delete. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Cart</title>
+    </head>
+    
+    <body>
+
+        <%- include('partials/header') %>
+
+        <!-- (grid w/ image, name, radianites, stock, quantity) -->
+        <table id="cart-table">
+            <tbody></tbody>
+        </table>
+
+        <h3 id="total-price"></h3>
+
+        <button id="submit" onclick="window.location.href='/checkout.ejs'"> Checkout </button>
+
+        <%- include('partials/footer') %>
+
+        <script src="js/cart.js"></script>
+        
+    </body>
+
+</html>
