@@ -282,7 +282,7 @@ router.get('/api/cart/', async (req, res, next) => {
 
     const cust_id = req.session.user.custId;
     const [cart_item] = await db.execute(
-      `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity
+      `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity, c.cartItemId
       FROM cart_item c
       JOIN skin s ON c.skinId = s.skinId
       WHERE c.skinId = ?`,
@@ -305,23 +305,25 @@ router.post('/cart/add', async (req, res, next) => {
     }
 
     const cust_id = req.session.user.custId;
-    const skin_id = Number(req.body.skinid);
+    const skin_id = Number(req.body.skinId);
     const quant = Math.max(1, Number(req.body.quantity) || 1);
 
-    //check availalble stock
+    //check available stock
     const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skinId]);
     if (skin_stock.length === 0 || skin_stock[0].stock <= 0){
-      return res.redirect('/cart');
+      return res.redirect('/cart?error=lo+siento,+this+skin+out+of+stock!');
     }
+
     const max_stock = skin_stock[0].stock;
 
-    //check is skin exists in 
+    //check if skin exists in 
     const [existing] = await db.execute(
       'SELECT quantity FROM cart_item WHERE custId = ? AND skinId = ?',
       [cust_id, skin_id]
     );
-
-    if(existing.length > 0){
+    
+    if(existing.length > 0) {
+      //updates quantity in cart from product page
       const new_quant = Math.min(existing[0].quant + quant, max_stock);
       await db.execute(
         'UPDATE cart_item SET quantity = ? WHERE custId = ? AND skinId = ?',
@@ -330,17 +332,35 @@ router.post('/cart/add', async (req, res, next) => {
     } else {
       const insert_quant = Math.min(quant, max_stock);
       await db.execute(
-        'INSERT INTO cart_item (custId, skinId, quantity) VALUES (?, ?, ?',
+        'INSERT INTO cart_item (custId, skinId, quantity) VALUES (?, ?, ?)',
         [cust_id, skin_id, insert_quant]
       );
-
-      res.redirect('/cart');
-
-    } catch (e) {
-      next(e);
     }
+    res.redirect('/cart');
+  } catch (e) {
+    next(e);
   }
-}
+});
+
+router.post('/cart/update', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({error: 'not loggedin!'});
+    }
+
+    const cust_id = req.session.user.cust_id;
+    const skin_id = Number(req.body.skin_id);
+    const quant = Number(req.body.quantity);
+
+    if (quant <= 0) {
+      await db.execute('DELETE FROM cart_item WHERE custId = ? AND skinId = ?', [cust_id, skin_id]);
+      return res.json({ok: true});
+    }
+
+    const [skin_stock] = await
+
+  }
+})
 
 
 // CREATE TABLE cart_item (

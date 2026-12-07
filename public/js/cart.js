@@ -1,25 +1,25 @@
-let q = document.getElementById("quantity");
-function increaseByOne() { q.value = parseInt(q.value) + 1; }
-function decreaseByOne() { q.value = parseInt(q.value) - 1; }
-
 async function loadCart() {
     const res = await fetch(`/api/cart/${id}`);
     if (!res.ok) {
-        document.getElementById('details').textContent = 'Cart is Empty.';
+        document.getElementById('cart-message').textContent = 'Something went wrong!';
         return;
     }
-    const { cart_item, loggedIn } = await res.json();
+    const { cart_item } = await res.json();
+    if (cart_item.length() == 0){
+        document.getElementById('cart-message').textContent = 'Cart is Empty!';
+        return;
+    }
     const tbody = document.querySelector('tbody');
     tbody.innerHTML = cart_item.map(c => `
         <tr>
-            <td> <img src="${c.imageOne}" style="width:100%" alt="${c.skinName}"> </td>
+            <td> <img src="${c.imageOne}" style="width:40%" alt="${c.skinName}"> </td>
             <td> ${c.skinName} </td>
             <td> <span> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="65" height="40"> </span> </td>
             <td> ${c.stock} </td>
-            <td> 
-                <button onClick="increaseByOne()"> + </button>
+            <td>
+                <button type="submit"> + </button>
                 ${c.quantity} 
-                <button onClick="decreaseByOne()"> - </button>
+                <button type="submit"> - </button>
             </td>
             <td> 
                 <button type="button" id="deleteBtn"> Delete </button>
@@ -28,7 +28,18 @@ async function loadCart() {
 `).join('');
 }
 
-loadCart()
+document.addEventListener('DOMContentLoaded', async () => {
+    loadCart()
+    const deleteBtn = document.getElementById('deleteBtn');
+    deleteBtn.addEventListener('click', async () => {
+        const selectedId = ${c.cartItemId};
+        if (!confirm('Are you sure you want to delete this item?')) return;
+        const res = await fetch(`/api/cart/${selectedId}`, { method: 'DELETE' });
+        if (res.ok) {
+            alert('Cart Item deleted successfully');
+        }
+    });
+});
 
 // CREATE TABLE cart_item (
 //    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
@@ -39,19 +50,3 @@ loadCart()
 //    FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
 //    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 // );
-//name radianites image stock quantity(with + -)
-// subtotal 
-// checkout
-// // name radianites image stock quantity delete
-
-document.addEventListener('DOMContentLoaded', async () => {
-    const deleteBtn = document.getElementById('deleteBtn');
-    deleteBtn.addEventListener('click', async () => {
-        const selectedId = ${c.skinId};
-        if (!confirm('Are you sure you want to delete this item?')) return;
-        const res = await fetch(`/api/cart/${selectedId}`, { method: 'DELETE' });
-        if (res.ok) {
-            alert('Cart Item deleted successfully');
-        }
-    });
-});

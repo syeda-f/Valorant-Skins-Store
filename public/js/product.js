@@ -1,13 +1,9 @@
 const id = window.location.pathname.split('/').filter(Boolean).pop();
 let slideIndex = 1;
 
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
+function plusSlides(n) { showSlides(slideIndex += n); }
 
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
+function currentSlide(n) { showSlides(slideIndex = n); }
 
 function showSlides(n) {
   const slides = document.getElementsByClassName('mySlides');
@@ -189,11 +185,11 @@ async function viewSkin() {
         ? ''
         : loggedIn
           ? `<form action="/cart/add" method="POST">
-               <input type="hidden" name="skinId" value="${s.skinId}">
-               <label for="quantity">Quantity:</label>
-               <input type="number" id="quantity" name="quantity" min="1" max="${s.stock}" value="1" required>
-               <button type="submit">Add to Cart</button>
-             </form>`
+              <input type="hidden" name="skinId" value="${s.skinId}">
+              <label for="quantity">Quantity:</label>
+              <input type="number" id="quantity" name="quantity" min="1" max="${s.stock}" value="1" required>
+              <button type="submit">Add to Cart</button>
+            </form>`
           : `<a href="/login?flash=Please+log+in+to+add+items+to+your+cart.">Log in</a> to add this item to your cart.`
       }
 
@@ -214,12 +210,3 @@ async function viewSkin() {
 }
 
 viewSkin();
-
-// h1: Doodle Buds Phantom         
-// 2700 [radianites pic]
-
-// image1 image2 image3
-
-
-// 'Looks hand-drawn, with coot scribbles and little doodle faces all over.'
-// stock: 40

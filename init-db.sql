@@ -112,11 +112,11 @@ CREATE TABLE review (
 
 -- creating five initial users
 INSERT INTO customer(custName, password, email, phone) VALUES
-    ('Zizi', '$2b$11$.zjoHooTE1kajkV6FN9zkO/r3dUaHo/3c.DKv.hLG57u3Dclnt0x2', 'zizi@gmail.com', '962345678321'),
-    ('Bread', '$2b$11$Qe5VSiPD7uXKRJ4K3dWw1uwx1jtA3w0FOklcLonx4SzGOlqtl51v6', 'panadera67@gmail.com', '967676767676'),
-    ('Windi', '$2b$11$VteU7uERAVBkR6IECMLPTuYA/HoGLhs/ZpZLwYREwDuKsUg/cEj0e', 'windthelvp@gmail.com', '912345678908'),
-    ('Kakdi', '$2b$11$f9u1aTQk9c4CnEODj9FO8OZCioN7n6DhyzFETdsuUnbYdSLnThl3q', 'jacob@gmail.com', '965826450263'),
-    ('Bhindi', '$2b$11$giI0GxDbIcoZlQN/41DNf.CyQgdTq.bkbZ18S5lNzN1Ai8Y/ABi3W', 'pawesomecat@gmail.com', '954185273543');
+   ('Zizi', '$2b$11$.zjoHooTE1kajkV6FN9zkO/r3dUaHo/3c.DKv.hLG57u3Dclnt0x2', 'zizi@gmail.com', '962345678321'),
+   ('Bread', '$2b$11$Qe5VSiPD7uXKRJ4K3dWw1uwx1jtA3w0FOklcLonx4SzGOlqtl51v6', 'panadera67@gmail.com', '967676767676'),
+   ('Windi', '$2b$11$VteU7uERAVBkR6IECMLPTuYA/HoGLhs/ZpZLwYREwDuKsUg/cEj0e', 'windthelvp@gmail.com', '912345678908'),
+   ('Kakdi', '$2b$11$f9u1aTQk9c4CnEODj9FO8OZCioN7n6DhyzFETdsuUnbYdSLnThl3q', 'jacob@gmail.com', '965826450263'),
+   ('Bhindi', '$2b$11$giI0GxDbIcoZlQN/41DNf.CyQgdTq.bkbZ18S5lNzN1Ai8Y/ABi3W', 'pawesomecat@gmail.com', '954185273543');
 
 -- creating addresses for the initial users
 INSERT INTO address(custId, houseNumber, street, landmark, cityName, regionName, countryCode, postalCode) VALUES
@@ -128,26 +128,26 @@ INSERT INTO address(custId, houseNumber, street, landmark, cityName, regionName,
 
 -- creating skins
 INSERT INTO skin(skinName, category, weaponName, radianites, description, rating, stock, imageOne, imageTwo, imageThree) VALUES
-    ('Bubblegum Deathwish Chainsaw', 'Melee', 'Melee', 4350, 'A loud pink and blue chainsaw that looks like candy but sounds like trouble.', 0, 50, '/images/bubblegum.png', '/images/bubblegum2.png', '/images/bubblegum3.png'),
-    ('Oni Claw', 'Melee', 'Melee', 3200, 'Dark red and black claws inspired by the fierce Japanese Oni demon.', 0, 40, '/images/oniclaw.png', '/images/oniclaw2.png', '/images/oniclaw3.png'),
-    ('Sakura Classic', 'Sidearms', 'Classic', 1275, 'Soft pink cherry blossoms spread across a clean, light design.', 0, 100, '/images/classic.png', '/images/classic2.png', '/images/classic3.png'),
-    ('Jellybeam Shorty', 'Sidearms', 'Shorty', 850, 'Bright, chewy jellybean colours with a fun, playful shine.', 0, 80, '/images/shorty.png', '/images/shorty2.png', '/images/shorty3.png'),
-    ('Holomoku Frenzy', 'Sidearms', 'Frenzy', 1275, ' Traditional Hawiian weapons, made with Koa wood, string, shark teeth and decorated with gems and carved patterns.', 0, 70, '/images/frenzy.png', '/images/frenzy2.png', '/images/frenzy3.png'),
-    ('Gaia''s Vengeance Ghost', 'Sidearms', 'Ghost', 2000, 'Green vines and stone-like details make it look like nature is fighting back.', 0, 60, '/images/ghost.png', '/images/ghost2.png', '/images/ghost3.png'),
-    ('Kuronami Sheriff', 'Sidearms', 'Sheriff', 1750, 'A dark, stormy design inspired by a rolling black wave.', 0, 90, '/images/sheriff.png', '/images/sheriff2.png', '/images/sheriff3.png'),
-    ('Sovereign Stinger', 'Primary', 'Stinger', 1775, 'An elegant, ethereal skin set with a regal white and gold design.', 0, 50, '/images/stinger.png', '/images/stinger2.png', '/images/stinger3.png'),
-    ('Evori Dreamwings Spectre', 'Primary', 'Spectre', 2500, 'Soft glowing wings and dreamy colours that look like they came from a fairy tale.', 0, 40, '/images/spectre.png', '/images/spectre2.png', '/images/spectre3.png'),
-    ('Neptune Bulldog', 'Primary', 'Bulldog', 1800, 'Deep ocean blues and sea-green shine, like something pulled from the bottom of the sea.', 0, 70, '/images/bulldog.png', '/images/bulldog2.png', '/images/bulldog3.png'),
-    ('Artisan Bucky', 'Primary', 'Bucky', 1670, 'A combination of porcelain and gold with intricate blue details of an Asian background.', 0, 60, '/images/bucky.png', '/images/bucky2.png', '/images/bucky3.png'),
-    ('POLYfox Judge', 'Primary', 'Judge', 1400, 'Sharp, folded shapes in warm orange, like a paper fox that came to life.', 0, 80, '/images/judge.png', '/images/judge2.png', '/images/judge3.png'),
-    ('Avalanche Vandal', 'Primary', 'Vandal', 3000, 'Icy white and blue with a cold, snowy finish.', 0, 50, '/images/vandal.png', '/images/vandal2.png', '/images/vandal3.png'),
-    ('Doodle Buds Phantom', 'Primary', 'Phantom', 2700, 'Looks hand-drawn, with cute scribbles and little doodle faces all over.', 0, 40, '/images/phantom.png', '/images/phantom2.png', '/images/phantom3.png'),
-    ('Ego Guardian', 'Primary', 'Guardian', 1900, 'Clean, bold lines and a proud, confident style.', 0, 70, '/images/guardian.png', '/images/guardian2.png', '/images/guardian3.png'),
-    ('Spline Operator', 'Primary', 'Operator', 3500, 'Smooth, flowing curves in cool colours, like a drawing made with one long line.', 0, 60, '/images/operator.png', '/images/operator2.png', '/images/operator3.png'),
-    ('Nocturnum Marshal', 'Primary', 'Marshal', 2175, 'A dark, ritualistic and spectral gun with glowing cores, soul-themed animations, and a reactive finisher.', 0, 80, '/images/marshal.png', '/images/marshal2.png', '/images/marshal3.png'),
-    ('Galleria Warden', 'Primary', 'Warden', 2300, 'Looks like a piece of modern art with bold shapes and colours.', 0, 90, '/images/warden.png', '/images/warden2.png', '/images/warden3.png'),
-    ('Mystbloom Ares', 'Primary', 'Ares', 2400, 'Flowers wrapped in drifting purple mist, pretty and mysterious.', 0, 50, '/images/ares.png', '/images/ares2.png', '/images/ares3.png'),
-    ('Dolmir''s Revenge Odin', 'Primary', 'Odin', 2800, 'Dark, angry and full of fire, like a creature breaking free.', 0, 100, '/images/odin.png', '/images/odin2.png', '/images/odin3.png');
+   ('Bubblegum Deathwish Chainsaw', 'Melee', 'Melee', 4350, 'A loud pink and blue chainsaw that looks like candy but sounds like trouble.', 0, 50, '/images/bubblegum.png', '/images/bubblegum2.png', '/images/bubblegum3.png'),
+   ('Oni Claw', 'Melee', 'Melee', 3200, 'Dark red and black claws inspired by the fierce Japanese Oni demon.', 0, 40, '/images/oniclaw.png', '/images/oniclaw2.png', '/images/oniclaw3.png'),
+   ('Sakura Classic', 'Sidearms', 'Classic', 1275, 'Soft pink cherry blossoms spread across a clean, light design.', 0, 100, '/images/classic.png', '/images/classic2.png', '/images/classic3.png'),
+   ('Jellybeam Shorty', 'Sidearms', 'Shorty', 850, 'Bright, chewy jellybean colours with a fun, playful shine.', 0, 80, '/images/shorty.png', '/images/shorty2.png', '/images/shorty3.png'),
+   ('Holomoku Frenzy', 'Sidearms', 'Frenzy', 1275, ' Traditional Hawiian weapons, made with Koa wood, string, shark teeth and decorated with gems and carved patterns.', 0, 70, '/images/frenzy.png', '/images/frenzy2.png', '/images/frenzy3.png'),
+   ('Gaia''s Vengeance Ghost', 'Sidearms', 'Ghost', 2000, 'Green vines and stone-like details make it look like nature is fighting back.', 0, 60, '/images/ghost.png', '/images/ghost2.png', '/images/ghost3.png'),
+   ('Kuronami Sheriff', 'Sidearms', 'Sheriff', 1750, 'A dark, stormy design inspired by a rolling black wave.', 0, 90, '/images/sheriff.png', '/images/sheriff2.png', '/images/sheriff3.png'),
+   ('Sovereign Stinger', 'Primary', 'Stinger', 1775, 'An elegant, ethereal skin set with a regal white and gold design.', 0, 50, '/images/stinger.png', '/images/stinger2.png', '/images/stinger3.png'),
+   ('Evori Dreamwings Spectre', 'Primary', 'Spectre', 2500, 'Soft glowing wings and dreamy colours that look like they came from a fairy tale.', 0, 40, '/images/spectre.png', '/images/spectre2.png', '/images/spectre3.png'),
+   ('Neptune Bulldog', 'Primary', 'Bulldog', 1800, 'Deep ocean blues and sea-green shine, like something pulled from the bottom of the sea.', 0, 70, '/images/bulldog.png', '/images/bulldog2.png', '/images/bulldog3.png'),
+   ('Artisan Bucky', 'Primary', 'Bucky', 1670, 'A combination of porcelain and gold with intricate blue details of an Asian background.', 0, 60, '/images/bucky.png', '/images/bucky2.png', '/images/bucky3.png'),
+   ('POLYfox Judge', 'Primary', 'Judge', 1400, 'Sharp, folded shapes in warm orange, like a paper fox that came to life.', 0, 80, '/images/judge.png', '/images/judge2.png', '/images/judge3.png'),
+   ('Avalanche Vandal', 'Primary', 'Vandal', 3000, 'Icy white and blue with a cold, snowy finish.', 0, 50, '/images/vandal.png', '/images/vandal2.png', '/images/vandal3.png'),
+   ('Doodle Buds Phantom', 'Primary', 'Phantom', 2700, 'Looks hand-drawn, with cute scribbles and little doodle faces all over.', 0, 40, '/images/phantom.png', '/images/phantom2.png', '/images/phantom3.png'),
+   ('Ego Guardian', 'Primary', 'Guardian', 1900, 'Clean, bold lines and a proud, confident style.', 0, 70, '/images/guardian.png', '/images/guardian2.png', '/images/guardian3.png'),
+   ('Spline Operator', 'Primary', 'Operator', 3500, 'Smooth, flowing curves in cool colours, like a drawing made with one long line.', 0, 60, '/images/operator.png', '/images/operator2.png', '/images/operator3.png'),
+   ('Nocturnum Marshal', 'Primary', 'Marshal', 2175, 'A dark, ritualistic and spectral gun with glowing cores, soul-themed animations, and a reactive finisher.', 0, 80, '/images/marshal.png', '/images/marshal2.png', '/images/marshal3.png'),
+   ('Galleria Warden', 'Primary', 'Warden', 2300, 'Looks like a piece of modern art with bold shapes and colours.', 0, 90, '/images/warden.png', '/images/warden2.png', '/images/warden3.png'),
+   ('Mystbloom Ares', 'Primary', 'Ares', 2400, 'Flowers wrapped in drifting purple mist, pretty and mysterious.', 0, 50, '/images/ares.png', '/images/ares2.png', '/images/ares3.png'),
+   ('Dolmir''s Revenge Odin', 'Primary', 'Odin', 2800, 'Dark, angry and full of fire, like a creature breaking free.', 0, 100, '/images/odin.png', '/images/odin2.png', '/images/odin3.png');
 
 -- creating reviews for initialized skins
 INSERT INTO review (stars, comment, custId, skinId) VALUES
@@ -176,6 +176,6 @@ INSERT INTO review (stars, comment, custId, skinId) VALUES
 
 -- creating coupons (EXPIRED50 expired on purpose to test coupon validation)
 INSERT INTO coupon (code, discountPercent, expiresAt) VALUES
-    ('WELCOME10', 10, '2027-12-31 23:59:59'),
-    ('SKIN20', 20, '2027-12-31 23:59:59'),
-    ('EXPIRED50', 50, '2025-05-01 00:00:00');
+   ('WELCOME10', 10, '2027-12-31 23:59:59'),
+   ('SKIN20', 20, '2027-12-31 23:59:59'),
+   ('EXPIRED50', 50, '2025-05-01 00:00:00');
