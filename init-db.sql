@@ -159,7 +159,7 @@ INSERT INTO review (stars, comment, custId, skinId) VALUES
 (4, 'BOOTIFUL 🤩 in love with this!!!', 4, 3),
 (5, 'no comments just ⭐⭐⭐⭐⭐', 1, 4),
 (2, 'Very plain and boring. Do better @RiotGames', 2, 5),
-(5, 'Kawaiiiii😍 100% RECOMMENDED GUYS', 2, 5),
+(5, 'Kawaiiiii😍 100% RECOMMENDED GUYS', 5, 5),
 (4, 'Looks absolutely ethereal! Cant wait to get in headshots with this beauty XX', 5, 6),
 (3, 'could use a little more flash?', 3, 7),
 (2, 'bleh. make smarter purchases than this skin everyone 👎👎👎', 2, 7),

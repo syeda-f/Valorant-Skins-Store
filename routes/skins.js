@@ -265,6 +265,7 @@ router.get('/logout', (req, res) => {
   });
 });
 
+
 //route to render the cart
 router.get('/cart', (req, res) => {
   res.render('cart', { title: 'Cart' });
@@ -273,29 +274,72 @@ router.get('/cart', (req, res) => {
 //route to get skin details, cart_items & login status in JSON format for the cart page
 // );
 //name radianites image stock quantity(with + -)
-router.get('/api/cart/:id', async (req, res, next) => {
+router.get('/api/cart/', async (req, res, next) => {
   try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({error: 'Not logged in'});
+    }
+
+    const cust_id = req.session.user.custId;
     const [cart_item] = await db.execute(
-      `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity,
+      `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity
       FROM cart_item c
       JOIN skin s ON c.skinId = s.skinId
       WHERE c.skinId = ?`,
-      [req.params.id]
+      [cust_id]
     );
     res.json({
       cart_item,
-      loggedIn: Boolean(req.session && req.session.user),
+      loggedIn: true,
     });
   } catch (e) {
     next(e);
   }
 });
 
-function requireLogin(req, res, next) {
-  if (!req.session || !req.session.user) {
-    return res.redirect('/login?flash=Please+log+in+first.');
+
+router.post('/cart/add', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.redirect('/login?flash=Please+log+in+to+add+items+to+your+cart!');
+    }
+
+    const cust_id = req.session.user.custId;
+    const skin_id = Number(req.body.skinid);
+    const quant = Math.max(1, Number(req.body.quantity) || 1);
+
+    //check availalble stock
+    const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skinId]);
+    if (skin_stock.length === 0 || skin_stock[0].stock <= 0){
+      return res.redirect('/cart');
+    }
+    const max_stock = skin_stock[0].stock;
+
+    //check is skin exists in 
+    const [existing] = await db.execute(
+      'SELECT quantity FROM cart_item WHERE custId = ? AND skinId = ?',
+      [cust_id, skin_id]
+    );
+
+    if(existing.length > 0){
+      const new_quant = Math.min(existing[0].quant + quant, max_stock);
+      await db.execute(
+        'UPDATE cart_item SET quantity = ? WHERE custId = ? AND skinId = ?',
+        [new_quant, cust_id, skin_id]
+      );
+    } else {
+      const insert_quant = Math.min(quant, max_stock);
+      await db.execute(
+        'INSERT INTO cart_item (custId, skinId, quantity) VALUES (?, ?, ?',
+        [cust_id, skin_id, insert_quant]
+      );
+
+      res.redirect('/cart');
+
+    } catch (e) {
+      next(e);
+    }
   }
-  next();
 }
 
 
