@@ -291,6 +291,14 @@ router.get('/api/cart/:id', async (req, res, next) => {
   }
 });
 
+function requireLogin(req, res, next) {
+  if (!req.session || !req.session.user) {
+    return res.redirect('/login?flash=Please+log+in+first.');
+  }
+  next();
+}
+
+
 // CREATE TABLE cart_item (
 //    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
 //    custId INTEGER NOT NULL,

@@ -10,6 +10,7 @@
       <option value="Primary" <%= typeof category !== 'undefined' && category === 'Primary' ? 'selected' : '' %>>Primary</option>
     </select>
     <button type="submit">Search</button>
+    <button type="button" id="voiceSearchBtn">Mic</button>
   </form>
 
   <nav>
@@ -31,3 +32,6 @@
     </ul>
   </nav>
 </header>
+
+<p id="voiceStatus" aria-live="polite"></p>
+<script src="/js/voice-search.js"></script>

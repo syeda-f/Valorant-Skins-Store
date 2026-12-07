@@ -3,28 +3,42 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <title>Cart</title>
-    </head>
-    
-    <body>
+<head>
+  <meta charset="UTF-8">
+  <title>Cart</title>
+</head>
 
-        <%- include('partials/header') %>
+<body>
 
-        <!-- (grid w/ image, name, radianites, stock, quantity) -->
-        <table id="cart-table">
-            <tbody></tbody>
-        </table>
+  <%- include('partials/header') %>
 
-        <h3 id="total-price"></h3>
+  <h1>Your Shopping Cart</h1>
+  <p id="cart-message"></p>
 
-        <button id="submit" onclick="window.location.href='/checkout.ejs'"> Checkout </button>
+  <!-- (grid w/ image, name, radianites, stock, quantity) -->
+  <table id="cart-table" border="1" cellpadding="10" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Radianites</th>
+        <th>Stock</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
 
-        <%- include('partials/footer') %>
+  <h3 id="total-price"></h3>
 
-        <script src="js/cart.js"></script>
-        
-    </body>
+  <button type="button" id="checkoutBtn" onclick="window.location.href='/checkout'">Checkout</button>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/cart.js"></script>
+
+</body>
 
 </html>
