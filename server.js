@@ -17,7 +17,7 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'valorina-secret-key',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 1000 *60 * 60 * 21 } // 21 hours
+  cookie: { maxAge: 1000 * 60 * 21 } //21 minutes
 }));
 
 //middleware to make the user object available in all views

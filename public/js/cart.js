@@ -1,11 +1,14 @@
+
+
 async function loadCart() {
-    const res = await fetch(`/api/cart/${id}`);
+    const res = await fetch('/api/cart/');
     if (!res.ok) {
         document.getElementById('cart-message').textContent = 'Something went wrong!';
         return;
     }
     const { cart_item } = await res.json();
-    if (cart_item.length() == 0){
+    
+    if (cart_item.length == 0){
         document.getElementById('cart-message').textContent = 'Cart is Empty!';
         return;
     }
@@ -17,9 +20,9 @@ async function loadCart() {
             <td> <span> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="65" height="40"> </span> </td>
             <td> ${c.stock} </td>
             <td>
-                <button type="submit"> + </button>
+                <button type="button" onclick="updateQuantity(${c.cartItemId}, 1)"> + </button>
                 ${c.quantity} 
-                <button type="submit"> - </button>
+                <button type="button" onclick="updateQuantity(${c.cartItemId}, -1)"> - </button>
             </td>
             <td> 
                 <button type="button" id="deleteBtn"> Delete </button>

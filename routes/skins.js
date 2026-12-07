@@ -132,7 +132,7 @@ router.post('/register', async (req, res, next) => {
     const phone = (req.body.phone || '').replace(/[\s-]/g, '');
     const acceptsNotifications = req.body.accepts_notif ? 1 : 0;
 
-    // Address fields matching the `address` SQL table
+    //address fields
     const rawHouse = (req.body.houseNumber || '').trim();
     const houseNumber = rawHouse === '' ? null : Number(rawHouse);
     const street = (req.body.street || '').trim();
@@ -142,6 +142,7 @@ router.post('/register', async (req, res, next) => {
     const countryCode = (req.body.countryCode || '').trim().toUpperCase();
     const postalCode = (req.body.postalCode || '').trim();
 
+    //validate the input fields and collect any errors
     const errors = [];
     if (!custName) errors.push('Name is required.');
     if (!email || !email.includes('@')) errors.push('Please enter a valid email address.');
@@ -156,6 +157,7 @@ router.post('/register', async (req, res, next) => {
     if (countryCode.length !== 2) errors.push('Country code must be 2 characters (e.g., SA).');
     if (!postalCode || postalCode.length > 8) errors.push('Postal code is required (max 8 characters).');
 
+    //check if the email or phone number already exists in the database
     if (errors.length === 0) {
       const [existing] = await db.execute(
         'SELECT custId FROM customer WHERE email = ? OR phone = ?',
@@ -166,6 +168,7 @@ router.post('/register', async (req, res, next) => {
       }
     }
 
+    //if there are validation errors, re-render the registration page with the errors and previously entered values
     if (errors.length > 0) {
       return res.status(400).render('register', {
         title: 'Register',
@@ -186,9 +189,10 @@ router.post('/register', async (req, res, next) => {
       });
     }
 
+    //hash the password with a salt factor of 11 before storing it in the database
     const hashedPassword = await bcrypt.hash(password, 11);
 
-    // 1. Insert customer
+    //1. insert new customer into the customer table
     const [custResult] = await db.execute(
       `INSERT INTO customer (custName, email, password, phone, acceptsNotifications)
        VALUES (?, ?, ?, ?, ?)`,
@@ -197,7 +201,7 @@ router.post('/register', async (req, res, next) => {
 
     const newCustId = custResult.insertId;
 
-    // 2. Insert address linked to the new custId
+    //2. insert the address into the address table, linking it to the newly created customer
     await db.execute(
       `INSERT INTO address (custId, houseNumber, street, landmark, cityName, regionName, countryCode, postalCode)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -297,7 +301,7 @@ router.get('/api/cart/', async (req, res, next) => {
   }
 });
 
-
+//route to add a skin to the cart
 router.post('/cart/add', async (req, res, next) => {
   try {
     if (!req.session || !req.session.user) {
@@ -308,28 +312,29 @@ router.post('/cart/add', async (req, res, next) => {
     const skin_id = Number(req.body.skinId);
     const quant = Math.max(1, Number(req.body.quantity) || 1);
 
-    //check available stock
-    const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skinId]);
+    //check if the skin exists & has stock available
+    const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skin_id]);
     if (skin_stock.length === 0 || skin_stock[0].stock <= 0){
       return res.redirect('/cart?error=lo+siento,+this+skin+out+of+stock!');
     }
 
     const max_stock = skin_stock[0].stock;
 
-    //check if skin exists in 
+    //check if the skin is already in the cart for this customer
     const [existing] = await db.execute(
       'SELECT quantity FROM cart_item WHERE custId = ? AND skinId = ?',
       [cust_id, skin_id]
     );
     
+    //if it exists, update the quantity; otherwise, insert a new row
     if(existing.length > 0) {
-      //updates quantity in cart from product page
-      const new_quant = Math.min(existing[0].quant + quant, max_stock);
+      //update the quantity, ensuring it does not exceed the available stock
+      const new_quant = Math.min(existing[0].quantity + quant, max_stock);
       await db.execute(
         'UPDATE cart_item SET quantity = ? WHERE custId = ? AND skinId = ?',
         [new_quant, cust_id, skin_id]
       );
-    } else {
+    } else { //insert a new row with the quantity, ensuring it does not exceed the available stock
       const insert_quant = Math.min(quant, max_stock);
       await db.execute(
         'INSERT INTO cart_item (custId, skinId, quantity) VALUES (?, ?, ?)',
@@ -342,26 +347,52 @@ router.post('/cart/add', async (req, res, next) => {
   }
 });
 
+//route to update the quantity of a skin in the cart or remove it if quantity is 0
 router.post('/cart/update', async (req, res, next) => {
   try {
     if (!req.session || !req.session.user) {
       return res.status(401).json({error: 'not loggedin!'});
     }
-
+    
     const cust_id = req.session.user.cust_id;
     const skin_id = Number(req.body.skin_id);
     const quant = Number(req.body.quantity);
 
+    //if the quantity is 0 or less, remove the item from the cart
     if (quant <= 0) {
       await db.execute('DELETE FROM cart_item WHERE custId = ? AND skinId = ?', [cust_id, skin_id]);
       return res.json({ok: true});
     }
 
-    const [skin_stock] = await
-
+    //check the available stock for the skin and update the quantity in the cart, ensuring it does not exceed the stock
+    const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skin_id]);
+    if (skin_stock.length > 0) {
+      const quantity_to_set = Math.min(quant, skin_stock[0].stock);
+      await db.execute('UPDATE cart_item SET quantity = ? WHERE custId = ? AND skinId = ?', [quantity_to_set, cust_id, skin_id]);
+    }
+    res.json({ok: true});
+  } catch (e) {
+    next(e);
   }
-})
+});
 
+//route to remove a skin from the cart
+router.post('/cart/remove', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({error: 'not loggedin!'});
+    }
+    
+    const cust_id = req.session.user.custId;
+    const skin_id = Number(req.body.skinId);
+
+    //remove the item from the cart
+    await db.execute('DELETE FROM cart_item WHERE custId = ? AND skinId = ?', [cust_id, skin_id]);
+    res.json({ok: true});
+  } catch (e) {
+    next(e);
+  }
+});
 
 // CREATE TABLE cart_item (
 //    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
