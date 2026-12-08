@@ -285,15 +285,12 @@ router.get('/api/cart/', async (req, res, next) => {
     const cust_id = req.session.user.custId;
     const [cart_item] = await db.execute( //get all cart items for the logged-in customer, joining with the skin table to get skin details
       `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity, c.cartItemId
-      FROM cart_item c
-      JOIN skin s ON c.skinId = s.skinId
-      WHERE c.skinId = ?`,
+       FROM cart_item c
+       JOIN skin s ON c.skinId = s.skinId
+       WHERE c.custId = ?`,
       [cust_id]
     );
-    res.json({
-      cart_item,
-      loggedIn: true,
-    });
+    res.json({cart_item, loggedIn: true});
   } catch (e) {
     next(e);
   }
@@ -313,7 +310,7 @@ router.post('/cart/add', async (req, res, next) => {
     //check if the skin exists & has stock available
     const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skin_id]);
     if (skin_stock.length === 0 || skin_stock[0].stock <= 0){
-      return res.redirect('/cart?error=lo+siento,+this+skin+out+of+stock!');
+      return res.redirect('/cart');
     }
 
     const max_stock = skin_stock[0].stock; //get the maximum available stock for the skin
@@ -346,47 +343,37 @@ router.post('/cart/add', async (req, res, next) => {
 });
 
 //route to update the quantity of a skin in the cart or remove it if quantity is 0
-router.post('/cart/update', async (req, res, next) => {
-  try {
-    if (!req.session || !req.session.user) {
-      return res.status(401).json({error: 'not loggedin!'});
-    }
+// router.post('/api/cart/:cartItemId', async (req, res, next) => {
+//   try {
+//     if (!req.session || !req.session.user) {
+//       return res.status(401).json({error: 'not loggedin!'});
+//     }
     
-    const cust_id = req.session.user.cust_id;
-    const skin_id = Number(req.body.skin_id);
-    const quant = Number(req.body.quantity);
+//     const cust_id = req.session.user.cust_id;
+//     const {quantity} = Number(req.body);
 
-    //if the quantity is 0 or less, remove the item from the cart
-    if (quant <= 0) {
-      await db.execute('DELETE FROM cart_item WHERE custId = ? AND skinId = ?', [cust_id, skin_id]);
-      return res.json({ok: true});
-    }
+//     await db.execute()
 
-    //check the available stock for the skin and update the quantity in the cart, ensuring it does not exceed the stock
-    const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skin_id]);
-    if (skin_stock.length > 0) {
-      const quantity_to_set = Math.min(quant, skin_stock[0].stock);
-      await db.execute('UPDATE cart_item SET quantity = ? WHERE custId = ? AND skinId = ?', [quantity_to_set, cust_id, skin_id]);
-    }
-    res.json({ok: true}); //send a success response
-  } catch (e) {
-    next(e);
-  }
-});
+//     res.json({ok: true}); 
+//   } catch (e) {
+//     next(e);
+//   }
+// });
 
 //route to remove a skin from the cart
-router.post('/cart/remove', async (req, res, next) => {
+router.delete('api/cart/:cartItemId', async (req, res, next) => {
   try {
     if (!req.session || !req.session.user) {
       return res.status(401).json({error: 'not loggedin!'});
     }
     
     const cust_id = req.session.user.custId;
-    const skin_id = Number(req.body.skinId);
+    const cart_id = req.params.cartItemId;
 
     //remove the item from the cart
-    await db.execute('DELETE FROM cart_item WHERE custId = ? AND skinId = ?', [cust_id, skin_id]);
+    await db.execute('DELETE FROM cart_item WHERE cartItemId = ? AND custId = ?', [cartItemId, cust_id]);
     res.json({ok: true});
+
   } catch (e) {
     next(e);
   }

@@ -1,14 +1,12 @@
-
-
 async function loadCart() {
-    const res = await fetch('/api/cart/');
+    const res = await fetch('/api/cart');
     if (!res.ok) {
         document.getElementById('cart-message').textContent = 'Something went wrong!';
         return;
     }
     const { cart_item } = await res.json();
     
-    if (cart_item.length == 0){
+    if (cart_item.length === 0){
         document.getElementById('cart-message').textContent = 'Cart is Empty!';
         return;
     }
@@ -19,30 +17,61 @@ async function loadCart() {
             <td> ${c.skinName} </td>
             <td> <span> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="65" height="40"> </span> </td>
             <td> ${c.stock} </td>
-            <td>
-                <button type="button" onclick="updateQuantity(${c.cartItemId}, 1)"> + </button>
+            <td> ${c.quantity}+
+                <button type="button" onclick="updateQuantity(${c.cartItemId}, ${c.quantity}+1)"> + </button>
                 ${c.quantity} 
-                <button type="button" onclick="updateQuantity(${c.cartItemId}, -1)"> - </button>
+                <button type="button" onclick="updateQuantity(${c.cartItemId}, ${c.quantity}-1)"> - </button>
             </td>
             <td> 
-                <button type="button" id="deleteBtn"> Delete </button>
+                <button type="button" id="deleteBtn"> <img src="/images/delete.png" alt="Delete" width="30" height="30"> </button>
             </td>
         </tr>
 `).join('');
-}
 
-document.addEventListener('DOMContentLoaded', async () => {
-    loadCart()
+//onclick="deleteItem(${c.cartItemId})
+ // Delete when button is clicked
     const deleteBtn = document.getElementById('deleteBtn');
     deleteBtn.addEventListener('click', async () => {
-        const selectedId = ${c.cartItemId};
-        if (!confirm('Are you sure you want to delete this item?')) return;
+        const selectedId = cart_item.cartItemId;
+        if (!confirm('Are you sure you want to delete this student?')) return;
         const res = await fetch(`/api/cart/${selectedId}`, { method: 'DELETE' });
-        if (res.ok) {
-            alert('Cart Item deleted successfully');
-        }
+        if (res.ok) { alert('ur mom');}
     });
-});
+}
+
+loadCart();
+
+async function updateQuantity(id, updatedQuantity){
+    const selectedId = id;
+    //const updatedQuantity = (document.getElementById('quantity'),value) + n;
+    const res = await fetch(`/api/cart/${selectedId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({updatedQuantity})
+    });
+    if (res.ok) { 
+        alert('Quantity Updated!');
+    } else {
+        const err = await res.json();
+        alert(err.error);
+    }
+}
+
+// async function deleteItem(cartItemId){
+//     //const deleteBtn = document.getElementById('deleteBtn');
+//     //deleteBtn.addEventListener('click', async () => {
+//     //const selectedId = cartItemId;
+//     if (!confirm('Are you sure you want to delete this item?')) return;
+//     const res = await fetch(`/api/cart/${cartItemId}`, { method: 'DELETE' });
+//     if (res.ok) {
+//         alert('Cart Item deleted successfully');
+//         loadCart();
+//     } else {
+//         alert('kys!!! loserr. couldnt delete itemim ur baby. u lagging')
+//     }
+//     //});
+// }
+
 
 // CREATE TABLE cart_item (
 //    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
