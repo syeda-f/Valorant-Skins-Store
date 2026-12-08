@@ -343,25 +343,32 @@ router.post('/cart/add', async (req, res, next) => {
 });
 
 //route to update the quantity of a skin in the cart or remove it if quantity is 0
-// router.post('/api/cart/:cartItemId', async (req, res, next) => {
-//   try {
-//     if (!req.session || !req.session.user) {
-//       return res.status(401).json({error: 'not loggedin!'});
-//     }
+router.put('/api/cart/:cartItemId', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({error: 'not loggedin!'});
+    }
     
-//     const cust_id = req.session.user.cust_id;
-//     const {quantity} = Number(req.body);
+    const cust_id = req.session.user.custId;
+    const cart_id = Number(req.params.cartItemId);
+    const updated_quant = Number(req.body.updatedQuantity);
 
-//     await db.execute()
+    await db.execute(
+      `UPDATE cart_item c
+       JOIN skin s ON c.skinId = s.skinId
+       SET c.quantity = LEAST(?, s.stock)
+       WHERE c.cartItemId = ? AND c.custId = ?`,
+      [updated_quant, cart_id, cust_id]
+    );
 
-//     res.json({ok: true}); 
-//   } catch (e) {
-//     next(e);
-//   }
-// });
+    res.json({ok: true}); 
+  } catch (e) {
+    next(e);
+  }
+});
 
 //route to remove a skin from the cart
-router.delete('api/cart/:cartItemId', async (req, res, next) => {
+router.delete('/api/cart/:cartItemId', async (req, res, next) => {
   try {
     if (!req.session || !req.session.user) {
       return res.status(401).json({error: 'not loggedin!'});
@@ -371,7 +378,7 @@ router.delete('api/cart/:cartItemId', async (req, res, next) => {
     const cart_id = req.params.cartItemId;
 
     //remove the item from the cart
-    await db.execute('DELETE FROM cart_item WHERE cartItemId = ? AND custId = ?', [cartItemId, cust_id]);
+    await db.execute('DELETE FROM cart_item WHERE cartItemId = ? AND custId = ?', [cart_id, cust_id]);
     res.json({ok: true});
 
   } catch (e) {
