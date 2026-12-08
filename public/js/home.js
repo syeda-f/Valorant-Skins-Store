@@ -4,11 +4,12 @@ async function loadSkins() {
     const tbody = document.querySelector('tbody');
     let html = '';
     // (grid w/ image, name, summarized details, price) `
+    //create a grid layout with 5 rows and 4 columns
         for (let i = 0; i < 5; i++) { 
             html += '<tr>'; 
             for (let j = 0; j < 4; j++) { 
                 const s = skins[i * 4 + j];
-                if (s) {
+                if (s) { //display the skin only if it exists (to avoid errors when there are less than 20 skins)
                     html += `
                 <td>
                     <a href="/product/${s.skinId}">
@@ -21,9 +22,9 @@ async function loadSkins() {
             `;
         } 
     }
-        html += '</tr>';
+        html += '</tr>'; //close the row after 4 columns
     }
-    tbody.innerHTML = html;
+    tbody.innerHTML = html; //set the innerHTML of the tbody to the generated HTML
 }
 
 loadSkins();

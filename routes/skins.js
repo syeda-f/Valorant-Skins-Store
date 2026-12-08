@@ -218,9 +218,9 @@ router.post('/register', async (req, res, next) => {
 router.get('/login', (req, res) => {
   res.render('login', {
     title: 'Log In',
-    errors: [],
-    values: {},
-    flash: req.query.flash || '',
+    errors: [], 
+    values: {}, 
+    flash: req.query.flash || '', //display any flash messages passed in the query string
   });
 });
 
@@ -269,14 +269,12 @@ router.get('/logout', (req, res) => {
   });
 });
 
-
 //route to render the cart
 router.get('/cart', (req, res) => {
   res.render('cart', { title: 'Cart' });
 });
 
 //route to get skin details, cart_items & login status in JSON format for the cart page
-// );
 //name radianites image stock quantity(with + -)
 router.get('/api/cart/', async (req, res, next) => {
   try {
@@ -285,7 +283,7 @@ router.get('/api/cart/', async (req, res, next) => {
     }
 
     const cust_id = req.session.user.custId;
-    const [cart_item] = await db.execute(
+    const [cart_item] = await db.execute( //get all cart items for the logged-in customer, joining with the skin table to get skin details
       `SELECT s.skinName, s.radianites, s.imageOne, s.stock, c.quantity, c.cartItemId
       FROM cart_item c
       JOIN skin s ON c.skinId = s.skinId
@@ -310,7 +308,7 @@ router.post('/cart/add', async (req, res, next) => {
 
     const cust_id = req.session.user.custId;
     const skin_id = Number(req.body.skinId);
-    const quant = Math.max(1, Number(req.body.quantity) || 1);
+    const quant = Math.max(1, Number(req.body.quantity) || 1); //ensure the quantity is at least 1
 
     //check if the skin exists & has stock available
     const [skin_stock] = await db.execute('SELECT stock FROM skin WHERE skinId = ?', [skin_id]);
@@ -318,7 +316,7 @@ router.post('/cart/add', async (req, res, next) => {
       return res.redirect('/cart?error=lo+siento,+this+skin+out+of+stock!');
     }
 
-    const max_stock = skin_stock[0].stock;
+    const max_stock = skin_stock[0].stock; //get the maximum available stock for the skin
 
     //check if the skin is already in the cart for this customer
     const [existing] = await db.execute(
@@ -370,7 +368,7 @@ router.post('/cart/update', async (req, res, next) => {
       const quantity_to_set = Math.min(quant, skin_stock[0].stock);
       await db.execute('UPDATE cart_item SET quantity = ? WHERE custId = ? AND skinId = ?', [quantity_to_set, cust_id, skin_id]);
     }
-    res.json({ok: true});
+    res.json({ok: true}); //send a success response
   } catch (e) {
     next(e);
   }

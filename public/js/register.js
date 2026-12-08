@@ -1,5 +1,6 @@
 const registerForm = document.getElementById('registerForm');
 
+//validate the registration form before submission
 if (registerForm) {
   registerForm.addEventListener('submit', (e) => {
     const name = document.getElementById('name').value.trim();
@@ -16,6 +17,7 @@ if (registerForm) {
 
     const errors = [];
 
+    //validate each field
     if (!name) errors.push('Name is required.');
     if (!email || !email.includes('@')) errors.push('Please enter a valid email address.');
     if (password.length < 6) errors.push('Password must be at least 6 characters.');

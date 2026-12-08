@@ -16,9 +16,9 @@ if (inStockOnly && resultCount) {
   inStockOnly.addEventListener('change', () => {
     let visible = 0;
 
-    for (let i = 0; i < cards.length; i++) {
-      const stock = Number(cards[i].dataset.stock);
-      if (inStockOnly.checked && stock <= 0) {
+    for (let i = 0; i < cards.length; i++) { //filter through all the skin cards
+      const stock = Number(cards[i].dataset.stock); //get the stock value from the data attribute of the card
+      if (inStockOnly.checked && stock <= 0) { //if the "In stock only" checkbox is checked and the stock is 0 or less, hide the card
         cards[i].style.display = 'none';
       } else {
         cards[i].style.display = 'block';
@@ -26,6 +26,6 @@ if (inStockOnly && resultCount) {
       }
     }
 
-    resultCount.textContent = `${visible} skin(s) found`;
+    resultCount.textContent = `${visible} skin(s) found`; //update the result count to show how many skins are visible after filtering
   });
 }
