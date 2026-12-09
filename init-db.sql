@@ -89,15 +89,6 @@ CREATE TABLE order_item (
    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 );
 
--- CREATE TABLE shipment (
---    shipmentId INTEGER AUTO_INCREMENT PRIMARY KEY,
---    orderId INTEGER NOT NULL,
---    shippedAt DATETIME NULL,
---    deliveredAt DATETIME NULL,
---    trackingNumber VARCHAR(100) NOT NULL,
---    FOREIGN KEY (orderId) REFERENCES orders (orderId) ON DELETE CASCADE
--- );
-
 CREATE TABLE review (
    reviewId INTEGER AUTO_INCREMENT PRIMARY KEY,
    stars TINYINT NOT NULL CHECK (stars BETWEEN 0 AND 5), 
@@ -108,8 +99,6 @@ CREATE TABLE review (
    FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 );
-
-
 
 -- creating five initial users
 INSERT INTO customer(custName, password, email, phone) VALUES
