@@ -1,2 +1,53 @@
-<h1>DONT KYS bobo. vv no preciousa</h1>
+Display logged-in user selected products from cart
+discount/coupon code application (fetch)
+total amount calculation
+shipping address form (fetch & update)
+payment method selection (Cash on Delivery simulation is enough)
+order summary/details (subtotal discount total)
+confirm (alert: order placed successfully. redirect to home. add to orders and order_item. remove from stock.)
 
+<!-- Checkout Page (/checkout) - Display selected products from cart, total amount, discount/coupon application, shipping address form, payment method selection, order summary -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valorina Inc.</title>
+</head>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <h1>Checkout</h1>
+    <p id="checkout-message"></p>
+
+    <!-- (grid w/ image, name, radianites, quantity) -->
+    <table id="checkout-table" border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Radianites</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbody"></tbody>
+
+    </table>
+
+    <div id="order summary"></div>
+
+    <button type="button" id="checkoutBtn" onclick="window.location.href='/checkout'">Place Order</button>
+
+    <%- include('partials/footer') %>
+
+    <script src="/js/checkout.js"></script>
+
+</body>
+
+</html>

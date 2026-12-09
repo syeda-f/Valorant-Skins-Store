@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>My Account</title>
+    </head>
+      
+    <body>
+        <%- include('partials/header') %>
+
+        <main>
+            <h1>My Account</h1>
+            <p id="account-message"></p>
+
+            <h2>Profile Information</h2>
+            <form id="prfile-form">
+                <div>
+                    <label for="custName">Name:</label>
+                    <input type="text" id="custName" name="custName" required> 
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input type="phone" id="phone" name="phone" required>
+                </div>
+                <div>
+                    <label>
+                    <input type="checkbox" id="acceptsNotifications" name="acceptsNotifications"> receive notifications </label>
+                </div>
+
+                <button type="submit">save profile</button>
+            </form>
+        </section>
+
+
+
+
+        
+

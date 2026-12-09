@@ -1,3 +1,4 @@
+-- Active: 1796800021878@@127.0.0.1@3306@valorant_skin_store
 CREATE DATABASE IF NOT EXISTS valorant_skin_store CHARACTER SET utf8mb4;
 USE valorant_skin_store;
 
@@ -38,7 +39,7 @@ CREATE TABLE skin (
    skinId INTEGER AUTO_INCREMENT PRIMARY KEY,
    skinName VARCHAR(100) NOT NULL,
    category  ENUM('Melee', 'Sidearms', 'Primary') NOT NULL,
-   weaponName ENUM('Melee', 'Classic', 'Shorty', 'Frenzy', 'Ghost', 'Sheriff', 'Stinger', 'Spectre', 'Bulldog', 'Bucky', 'Judge', 'Vandal', 'Phantom', 'Guardian', 'Operator', 'Marshal', 'Warden', 'Ares', 'Odin') NOT NULL,
+   weaponName ENUM('Melee', 'Classic', 'Shorty', 'Frenzy', 'Bandit', 'Ghost', 'Sheriff', 'Stinger', 'Spectre', 'Bulldog', 'Bucky', 'Judge', 'Vandal', 'Phantom', 'Guardian', 'Operator', 'Marshal', 'Warden', 'Ares', 'Odin') NOT NULL,
    radianites INTEGER NOT NULL,
    description TEXT NOT NULL,
    rating DECIMAL(2,1) NOT NULL DEFAULT 0,
@@ -88,14 +89,14 @@ CREATE TABLE order_item (
    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 );
 
-CREATE TABLE shipment (
-   shipmentId INTEGER AUTO_INCREMENT PRIMARY KEY,
-   orderId INTEGER NOT NULL,
-   shippedAt DATETIME NULL,
-   deliveredAt DATETIME NULL,
-   trackingNumber VARCHAR(100) NOT NULL,
-   FOREIGN KEY (orderId) REFERENCES orders (orderId) ON DELETE CASCADE
-);
+-- CREATE TABLE shipment (
+--    shipmentId INTEGER AUTO_INCREMENT PRIMARY KEY,
+--    orderId INTEGER NOT NULL,
+--    shippedAt DATETIME NULL,
+--    deliveredAt DATETIME NULL,
+--    trackingNumber VARCHAR(100) NOT NULL,
+--    FOREIGN KEY (orderId) REFERENCES orders (orderId) ON DELETE CASCADE
+-- );
 
 CREATE TABLE review (
    reviewId INTEGER AUTO_INCREMENT PRIMARY KEY,
@@ -132,7 +133,8 @@ INSERT INTO skin(skinName, category, weaponName, radianites, description, rating
    ('Oni Claw', 'Melee', 'Melee', 3200, 'Dark red and black claws inspired by the fierce Japanese Oni demon.', 0, 40, '/images/oniclaw.png', '/images/oniclaw2.png', '/images/oniclaw3.png'),
    ('Sakura Classic', 'Sidearms', 'Classic', 1275, 'Soft pink cherry blossoms spread across a clean, light design.', 0, 100, '/images/classic.png', '/images/classic2.png', '/images/classic3.png'),
    ('Jellybeam Shorty', 'Sidearms', 'Shorty', 850, 'Bright, chewy jellybean colours with a fun, playful shine.', 0, 80, '/images/shorty.png', '/images/shorty2.png', '/images/shorty3.png'),
-   ('Holomoku Frenzy', 'Sidearms', 'Frenzy', 1275, ' Traditional Hawiian weapons, made with Koa wood, string, shark teeth and decorated with gems and carved patterns.', 0, 70, '/images/frenzy.png', '/images/frenzy2.png', '/images/frenzy3.png'),
+   ('Holomoku Frenzy', 'Sidearms', 'Frenzy', 1275, 'Traditional Hawaiian weapons, made with Koa wood, string, shark teeth and decorated with gems and carved patterns.', 0, 70, '/images/frenzy.png', '/images/frenzy2.png', '/images/frenzy3.png'),
+   ('Aeris Bandit', 'Sidearms', 'Bandit', 2375, 'A new form of visual art that revolves around the theme of aeromancers; masters of magic who use enchanted cards.', 0, 35, '/images/bandit.png', '/images/bandit2.png', '/images/bandit3.png'),
    ('Gaia''s Vengeance Ghost', 'Sidearms', 'Ghost', 2000, 'Green vines and stone-like details make it look like nature is fighting back.', 0, 60, '/images/ghost.png', '/images/ghost2.png', '/images/ghost3.png'),
    ('Kuronami Sheriff', 'Sidearms', 'Sheriff', 1750, 'A dark, stormy design inspired by a rolling black wave.', 0, 90, '/images/sheriff.png', '/images/sheriff2.png', '/images/sheriff3.png'),
    ('Sovereign Stinger', 'Primary', 'Stinger', 1775, 'An elegant, ethereal skin set with a regal white and gold design.', 0, 50, '/images/stinger.png', '/images/stinger2.png', '/images/stinger3.png'),
@@ -171,7 +173,9 @@ INSERT INTO review (stars, comment, custId, skinId) VALUES
 (4, 'I''d die to land headshots with this skinnnnn', 3, 11),
 (2, 'I can make a better design with my eyes closed & my hands tied 🤦🏼‍♀️', 1, 11),
 (1, 'Ew. Dont tell me the designers get paid to make junk like this....', 2, 12),
-(4, 'My all-time favourite is the ice variant!!! I would sell my soul to eat it.', 4, 12);
+(4, 'My all-time favourite is the ice variant!!! I would sell my soul to eat it.', 4, 12),
+(5, 'There was a huge delay in the delivery of the product. dont recommend 🙅🏼‍♀️', 5, 13);
+
 
 
 -- creating coupons (EXPIRED50 expired on purpose to test coupon validation)
@@ -179,3 +183,5 @@ INSERT INTO coupon (code, discountPercent, expiresAt) VALUES
    ('WELCOME10', 10, '2027-12-31 23:59:59'),
    ('SKIN20', 20, '2027-12-31 23:59:59'),
    ('EXPIRED50', 50, '2025-05-01 00:00:00');
+
+

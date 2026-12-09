@@ -336,7 +336,7 @@ router.post('/cart/add', async (req, res, next) => {
         [cust_id, skin_id, insert_quant]
       );
     }
-    res.redirect('/cart');
+    //res.redirect('/cart');
   } catch (e) {
     next(e);
   }
