@@ -46,33 +46,36 @@ confirm (alert: order placed successfully! redirect to home. add to orders, orde
     <p id="coupon-message"></p>
     <br>
 
-    <h3>Shipping Address</h3>
-    <label for="houseNumber">House / Building No. (optional)</label><br>
-    <input type="number" id="houseNumber" name="houseNumber" value="<%= typeof values !== 'undefined' ? (values.houseNumber || '') : '' %>">
-    <label for="street">Street</label><br>
-    <input type="text" id="street" name="street" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.street || '') : '' %>" required>
-    <label for="landmark">Landmark</label><br>
-    <input type="text" id="landmark" name="landmark" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.landmark || '') : '' %>" required>
-    <label for="cityName">City</label><br>
-    <input type="text" id="cityName" name="cityName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.cityName || '') : '' %>" required>
-    <label for="regionName">Region / Province</label><br>
-    <input type="text" id="regionName" name="regionName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.regionName || '') : '' %>" required>
-    <label for="countryCode">Country Code (2 letters, e.g. SA)</label><br>
-    <input type="text" id="countryCode" name="countryCode" maxlength="2" value="<%= typeof values !== 'undefined' ? (values.countryCode || '') : '' %>" required>
-    <label for="postalCode">Postal Code</label><br>
-    <input type="text" id="postalCode" name="postalCode" maxlength="8" value="<%= typeof values !== 'undefined' ? (values.postalCode || '') : '' %>" required>
+    <form id="checkout-form">
+        <h3>Shipping Address</h3>
+        <label for="houseNumber">House / Building No. (optional)</label><br>
+        <input type="number" id="houseNumber" name="houseNumber" value="<%= typeof values !== 'undefined' ? (values.houseNumber || '') : '' %>">
+        <label for="street">Street</label><br>
+        <input type="text" id="street" name="street" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.street || '') : '' %>" required>
+        <label for="landmark">Landmark</label><br>
+        <input type="text" id="landmark" name="landmark" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.landmark || '') : '' %>" required>
+        <label for="cityName">City</label><br>
+        <input type="text" id="cityName" name="cityName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.cityName || '') : '' %>" required>
+        <label for="regionName">Region / Province</label><br>
+        <input type="text" id="regionName" name="regionName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.regionName || '') : '' %>" required>
+        <label for="countryCode">Country Code (2 letters, e.g. SA)</label><br>
+        <input type="text" id="countryCode" name="countryCode" maxlength="2" value="<%= typeof values !== 'undefined' ? (values.countryCode || '') : '' %>" required>
+        <label for="postalCode">Postal Code</label><br>
+        <input type="text" id="postalCode" name="postalCode" maxlength="8" value="<%= typeof values !== 'undefined' ? (values.postalCode || '') : '' %>" required>
 
-    <h3>Order Summary</h3>
-    <div id="order summary"></div>
+        <h3>Order Summary</h3>
+        <div id="order summary"></div>
 
-    <h3>Payment Method</h3>
-    <label><input type="radio" name="paymentmethod" value="cash on delivery" onchange="orderSummary()" checked> Cash on Delivery</label> 
-    <label><input type="radio" name="paymentmethod" value="card" onchange="orderSummary()">Card</label>
-    <label><input type="radio" name="paymentmethod" value="kidney" onchange="orderSummary()">Kidney</label>
-    <label><input type="radio" name="paymentmethod" value="biryani" onchange="orderSummary()">Biryani</label>
-    <label><input type="radio" name="paymentmethod" value="kalakhand" onchange="orderSummary()">Kalakhand</label>
+        <h3>Payment Method</h3>
+        <label><input type="radio" name="paymentmethod" value="cash on delivery" onchange="orderSummary()" checked> Cash on Delivery</label> 
+        <label><input type="radio" name="paymentmethod" value="card" onchange="orderSummary()">Card</label>
+        <label><input type="radio" name="paymentmethod" value="kidney" onchange="orderSummary()">Kidney</label>
+        <label><input type="radio" name="paymentmethod" value="biryani" onchange="orderSummary()">Biryani</label>
+        <label><input type="radio" name="paymentmethod" value="kalakhand" onchange="orderSummary()">Kalakhand</label>
 
-    <button type="button" id="orderBtn" onclick="window.location.href='/'">Place Order</button>
+        <button type="button" id="orderBtn" onclick="window.location.href='/'">Place Order</button>
+    
+    </form>
     
     <%- include('partials/footer') %>
 

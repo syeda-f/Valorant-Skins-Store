@@ -1,3 +1,12 @@
+
+let subtotal = 0;
+let discountAmount = 0;
+let appliedCoup = '';
+
+
+
+
+
 // Display logged-in users products from cart
 async function loadCheckout() {
     const res = await fetch('/api/cart');
@@ -26,28 +35,53 @@ async function loadCheckout() {
 // discount/coupon code application (fetch)
 async function applyCoupon() {
     const code = document.getElementById('coupcode')
-
-    const res = await fetch('/api/checkout/coupon', { 
-        method: 'POST'
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({code, })
-    }
-
-    )
     
+    const res = await fetch('/api/checkout/coupon', { 
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: subtotal })
+    });
+
+    const result = await res.json(); 
+    if (res.ok) {
+        discountAmount = result.discountAmount;
+        appliedCoup = code;
+        alert(`Coupon applied! Discount: ${result.discountAmount}`);
+    } else {
+        discountAmount = 0;
+        appliedCoup = '';
+        alert(`Failed to apply coupon: ${result.error}`);
+    }
+    orderSummary(); //refresh the order summary after applying the coupon
 }
+
 
 // shipping address form (fetch & update)
 
 
 // payment method selection (Cash on Delivery simulation is enough)
-
+const form = document.getElementById('checkout-form');
+const selectedpayment = form.paymentmethod.value;
 
 // order summary/details (subtotal discount total)
+function orderSummary() {
+    const summary = document.getElementById('order-summary');
+    const total = subtotal - discountAmount;
 
+    const house = document.getElementById('houseNumber').value;
+    const street = document.getElementById('street').value;
+    const landmark = document.getElementById('landmark').value;
+    const city = document.getElementById('cityName').value;
+    const region = document.getElementById('regionName').value;
+    const country = document.getElementById('countryCode').value;
+    const postal = document.getElementById('postalCode').value;
+
+    
+
+}
 
 // confirm (alert: order placed successfully! redirect to home. add to orders, order_item. remove from stock.)
-orderBtn.addEventListener('click', async () => {
+orderBtn.addEventListener('click', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.target).entries());
     const res = await fetch('/api/orders', {

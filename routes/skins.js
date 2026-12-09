@@ -386,6 +386,55 @@ router.delete('/api/cart/:cartItemId', async (req, res, next) => {
   }
 });
 
+//route to render checkout page
+router.get('/checkout', (req, res) => {
+  if (!req.session || !req.session.user) {
+    return res.redirect('/login?flash=Please+log+in+to+checkout!');
+  }
+  res.render('checkout');
+});
+
+router.get('api/checkout', async (req, res, next) => {
+
+})
+
+//to check if coupon code is valid & calculate discount
+router.post('api/checkout/coupon', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({ error: 'Not logged in!' });
+    }
+
+    const code = (req.body.code);
+    const subtotal = Number(req.body.subtotal);
+
+    const [rows] = await db.execute(
+      'SELECT couponId, code, discountPercent FROM coupon WHERE code = ? AND expires > NOW()', 
+      [code]
+    );
+
+    if (rows.length === 0) { //if no active coupon found
+      return res.status(400).json({ error: 'invalid or expired coupon code!'});
+    }
+
+    //calculate discount from coupons %
+    const discountAmount = Math.round((subtotal * rows[0].discountPercent)/100);
+
+    res.json({
+      couponId: rows[0].couponId,
+      code: rows[0].code,
+      discountAmount
+    });
+  } catch (e) {
+    next (e);
+  }
+
+});
+
+
+
+
+
 // CREATE TABLE cart_item (
 //    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
 //    custId INTEGER NOT NULL,
