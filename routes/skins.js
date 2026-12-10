@@ -374,9 +374,9 @@ router.put('/api/cart/:cartItemId', async (req, res, next) => {
 
     await db.execute(
       `UPDATE cart_item c
-       JOIN skin s ON c.skinId = s.skinId
-       SET c.quantity = LEAST(?, s.stock)
-       WHERE c.cartItemId = ? AND c.custId = ?`,
+      JOIN skin s ON c.skinId = s.skinId
+      SET c.quantity = LEAST(?, s.stock)
+      WHERE c.cartItemId = ? AND c.custId = ?`,
       [updated_quant, cart_id, cust_id]
     );
 
@@ -413,12 +413,26 @@ router.get('/checkout', (req, res) => {
   res.render('checkout');
 });
 
-router.get('api/checkout', async (req, res, next) => {
+router.get('/api/checkout/address', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({error: 'not loggedin!'});
+    }
+    const cust_id = req.session.user.custId;
+    const [rows] = await db.execute(
+      'SELECT houseNumber, street, landmark, cityName, regionName, countryCode, postalCode FROM address WHERE custId = ?',
+      [cust_id]
+    );
+    res.json({address: rows[0], loggedIn: true});
 
-})
+  } catch (e) {
+    next(e);
+  }
+
+});
 
 //to check if coupon code is valid & calculate discount
-router.post('api/checkout/coupon', async (req, res, next) => {
+router.post('/api/checkout/coupon', async (req, res, next) => {
   try {
     if (!req.session || !req.session.user) {
       return res.status(401).json({ error: 'Not logged in!' });
@@ -450,18 +464,45 @@ router.post('api/checkout/coupon', async (req, res, next) => {
 
 });
 
+//to add order to orders and ordered items to order_item
+router.post('/api/order', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({ error: 'Please log in' });
+    }
+    
+    const custId = req.session.user.custId;
+    const couponId = req.body.couponId || '';
+    const discountAmount = req.body.discountAmount || '';
+    const total = req.body.total || '';
+    const paymentType = req.body.paymentType || '';
+    
+    //1. insert new order into the orders table
+    const [orderResult] = await db.execute(
+      `INSERT INTO orders (custId, couponId, discountAmount, total, paymentType)
+      VALUES (?, ?, ?, ?, ?)`,
+      [custId, couponId, discountAmount, total, paymentType]
+    );
 
+    const newOrderId = orderResult.orderId;
 
+    //2. insert all the items ordered into the order_item table, linking it to the newly created order
+    await db.execute(
+      `INSERT INTO order_item (orderId, skinId, unitPrice, quantity)
+      VALUES (?, ?, ?, ?)`,
+      [newOrderId, skinId, unitPrice, quantity]
+    );
 
-
-// CREATE TABLE cart_item (
-//    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
-//    custId INTEGER NOT NULL,
-//    skinId INTEGER NOT NULL,
-//    quantity INTEGER NOT NULL DEFAULT 1,
-//    UNIQUE (custId, skinId),
-//    FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
-//    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
-// );
+    res.redirect('/login');
+  } catch (err) {
+    next(err);
+  }
+});
 
 module.exports = router;
+
+// orderItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
+//    orderId INTEGER NOT NULL,
+//    skinId INTEGER NOT NULL,
+//    unitPrice INTEGER NOT NULL,
+//    quantity INTEGER NOT NULL,

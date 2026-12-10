@@ -1,11 +1,6 @@
-
 let subtotal = 0;
 let discountAmount = 0;
 let appliedCoup = '';
-
-
-
-
 
 // Display logged-in users products from cart
 async function loadCheckout() {
@@ -14,23 +9,26 @@ async function loadCheckout() {
         document.getElementById('checkout-message').textContent = 'Something went wrong!';
         return;
     }
-    const { checkout_item } = await res.json(); //destructure the checkout_item array from the response
+    const { cart_item } = await res.json(); //destructure the checkout_item array from the response
     const tbody = document.querySelector('tbody');
-    if (checkout_item.length === 0){
+    if (cart_item.length === 0){
         tbody.innerHTML = ''; //clear the table body if the cart was empty
         document.getElementById('checkout-message').textContent = 'Cart is Empty!';
         return;
     }
     document.getElementById('checkout-message').textContent = '';
-    tbody.innerHTML = checkout_item.map(c => `
+    tbody.innerHTML = cart_item.map(c => `
         <tr>
             <td> <img src="${c.imageOne}" style="width:30%" alt="${c.skinName}"> </td>
             <td> ${c.skinName} </td>
-            <td> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="50" height="50"> </td>
+            <td> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="20" height="20"> </td>
             <td> ${c.quantity} </td>
         </tr>
 `).join('');
+
 }
+
+loadCheckout();
 
 // discount/coupon code application (fetch)
 async function applyCoupon() {
@@ -45,7 +43,7 @@ async function applyCoupon() {
     const result = await res.json(); 
     if (res.ok) {
         discountAmount = result.discountAmount;
-        appliedCoup = code;
+        appliedCoup = code.value;
         alert(`Coupon applied! Discount: ${result.discountAmount}`);
     } else {
         discountAmount = 0;
@@ -55,8 +53,18 @@ async function applyCoupon() {
     orderSummary(); //refresh the order summary after applying the coupon
 }
 
-
 // shipping address form (fetch & update)
+document.addEventListener('DOMContentLoaded', async () => {
+    const res = await fetch(`/api/checkout/address`);
+    const { address } = await res.json();
+    document.getElementById('houseNumber').value = address.houseNumber;
+    document.getElementById('street').value = address.street;
+    document.getElementById('landmark').value = address.landmark;
+    document.getElementById('cityName').value = address.cityName;
+    document.getElementById('regionName').value = address.regionName;
+    document.getElementById('countryCode').value = address.countryCode;
+    document.getElementById('postalCode').value = address.postalCode;
+});
 
 
 // payment method selection (Cash on Delivery simulation is enough)
@@ -64,7 +72,7 @@ const form = document.getElementById('checkout-form');
 const selectedpayment = form.paymentmethod.value;
 
 // order summary/details (subtotal discount total)
-function orderSummary() {
+async function orderSummary() {
     const summary = document.getElementById('order-summary');
     const total = subtotal - discountAmount;
 
@@ -76,8 +84,14 @@ function orderSummary() {
     const country = document.getElementById('countryCode').value;
     const postal = document.getElementById('postalCode').value;
 
-    
-
+    let html = '';
+    html += `
+        <h4>Order Summary</h3>
+        <h6>Subtotal: ${subtotal}</h6>
+        <h6>Discount: - ${discountAmount}</h6>
+        <h3>Total: ${total}</h3>
+    `;
+    summary = html;
 }
 
 // confirm (alert: order placed successfully! redirect to home. add to orders, order_item. remove from stock.)
@@ -120,3 +134,4 @@ orderBtn.addEventListener('click', async (e) => {
 //    FOREIGN KEY (orderId) REFERENCES orders(orderId) ON DELETE CASCADE,
 //    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
 // );
+

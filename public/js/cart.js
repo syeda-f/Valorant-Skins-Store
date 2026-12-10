@@ -31,22 +31,6 @@ async function loadCart() {
             </td>
         </tr>
 `).join('');
-
-//onclick="deleteItem(${c.cartItemId})
- // Delete when button is clicked
-// Attach listener to every delete button in the table
-// document.querySelectorAll('.deleteBtn').forEach(btn => {
-//   btn.addEventListener('click', async () => {
-//     const selectedId = btn.dataset.cartItemId;
-//     if (!confirm('Are you sure you want to delete this item?')) return;
-
-//     const res = await fetch(`/api/cart/${selectedId}`, { method: 'DELETE' });
-//     if (res.ok) {
-//       alert('Item removed from cart.');
-//       loadCart();
-//     }
-//   });
-// });
     
 }
 
