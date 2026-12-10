@@ -1,4 +1,4 @@
--- Active: 1796800021878@@127.0.0.1@3306@valorant_skin_store
+-- Active: 1796389476666@@127.0.0.1@3306@valorant_skin_store
 CREATE DATABASE IF NOT EXISTS valorant_skin_store CHARACTER SET utf8mb4;
 USE valorant_skin_store;
 

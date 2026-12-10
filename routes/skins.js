@@ -61,15 +61,33 @@ async function getCategories() {
 //route to search skins by name or weapon name, with optional category filter
 router.get('/search', async (req, res, next) => {
   try {
-    const search_query = (req.query.q || '').trim();
+    const q = (req.query.q || '').trim().toLowerCase();
     const categories = await getCategories();
     //only accept a category that actually exists in the table
     const category = categories.includes(req.query.category) ? req.query.category : '';
 
-    //match with search query in skinName or weaponName, and filter by category if provided
-    let sql_query = `SELECT skinId, skinName, category, weaponName, radianites, description, stock, rating, imageOne
-                     FROM skin WHERE (skinName LIKE ? OR weaponName LIKE ?)`;
-    const params = [`%${search_query}%`, `%${search_query}%`]; //two parameters (name and weapon name) for the LIKE clause
+   //search by name, weapon, or category (case-insensitive + typo-friendly)
+    let sql_query = `
+    SELECT skinId, skinName, category, weaponName, radianites, description, stock, rating, imageOne
+    FROM skin
+    WHERE (
+      LOWER(skinName) LIKE ?
+      OR LOWER(weaponName) LIKE ?
+      OR LOWER(category) LIKE ?
+      OR SOUNDEX(skinName) = SOUNDEX(?)
+      OR SOUNDEX(weaponName) = SOUNDEX(?)
+      OR SOUNDEX(category) = SOUNDEX(?)
+    )
+  `;
+
+  const params = [
+    `%${q}%`, //partial match
+    `%${q}%`,
+    `%${q}%`,
+    q,  //exact match
+    q,
+    q
+  ];
 
     if (category) {
       sql_query += ' AND category = ?';
@@ -79,7 +97,7 @@ router.get('/search', async (req, res, next) => {
 
     //execute the query (safe from SQL injection) & render the search results page with the matching skins
     const [skins] = await db.execute(sql_query, params);
-    res.render('search', { title: 'Search', skins, q: search_query, category, categories });
+    res.render('search', { title: 'Search', skins, q: q, category, categories });
   } catch (e) { next(e); }
 });
 
@@ -265,6 +283,7 @@ router.post('/login', login_limit, async (req, res, next) => {
 //route to log out
 router.get('/logout', (req, res) => {
   req.session.destroy(() => {
+    res.clearCookie('connect.sid');
     res.redirect('/');
   });
 });

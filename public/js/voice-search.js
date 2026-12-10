@@ -36,7 +36,7 @@ if (voiceBtn && searchForm && searchInput) {
 
     recognition.addEventListener('result', (event) => {
       //when the recognition gets a result, process the spoken text
-      const spokenText = event.results[0][0].transcript.replace(/\.$/, '').trim();
+      const spokenText = event.results[0][0].transcript.replace(/\.$/, '').trim().toLowerCase();
       searchInput.value = spokenText;
       if (voiceStatus) voiceStatus.textContent = `Searching for "${spokenText}"...`;
       searchForm.submit();

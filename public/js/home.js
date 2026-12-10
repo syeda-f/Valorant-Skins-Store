@@ -5,10 +5,10 @@ async function loadSkins() {
     let html = '';
     // (grid w/ image, name, summarized details, price) `
     //create a grid layout with 5 rows and 4 columns
-        for (let i = 0; i < 5; i++) { 
+        for (let i = 0; i < 7; i++) { 
             html += '<tr>'; 
-            for (let j = 0; j < 4; j++) { 
-                const s = skins[i * 4 + j];
+            for (let j = 0; j < 3; j++) { 
+                const s = skins[i * 3 + j];
                 if (s) { //display the skin only if it exists (to avoid errors when there are less than 20 skins)
                     html += `
                 <td>
