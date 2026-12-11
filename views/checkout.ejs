@@ -69,7 +69,7 @@ confirm (alert: order placed successfully! redirect to home. add to orders, orde
         <div id="order-summary"></div>
 
         <h3>Payment Method</h3>
-        <label><input type="radio" name="paymentmethod" value="cash on delivery" onchange="orderSummary()" checked> Cash on Delivery</label> 
+        <label><input type="radio" name="paymentmethod" value="cash" onchange="orderSummary()" checked> Cash on Delivery</label> 
         <label><input type="radio" name="paymentmethod" value="card" onchange="orderSummary()">Card</label>
         <label><input type="radio" name="paymentmethod" value="kidney" onchange="orderSummary()">Kidney</label>
         <label><input type="radio" name="paymentmethod" value="biryani" onchange="orderSummary()">Biryani</label>
@@ -77,7 +77,7 @@ confirm (alert: order placed successfully! redirect to home. add to orders, orde
 
         <br><br>
 
-        <button type="button" id="orderBtn" onclick="window.location.href='/'">Place Order</button>
+        <button type="button" id="orderBtn">Place Order</button>
     
     </form>
     

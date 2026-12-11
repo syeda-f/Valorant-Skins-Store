@@ -474,10 +474,10 @@ router.post('/api/orders', async (req, res, next) => {
     }
     
     const custId = req.session.user.custId;
-    const couponId = req.body.couponId || '';
-    const discountAmount = req.body.discountAmount || '';
-    const total = req.body.total || '';
-    const paymentType = req.body.paymentType || '';
+    const couponId = req.body.couponId || null;
+    const discountAmount = Number(req.body.discountAmount) || 0;
+    const total = Number(req.body.total) || 0;
+    const paymentType = req.body.paymentmethod || req.body.paymentType || 'cash';
     
     //1. insert new order into the orders table
     const [orderResult] = await db.execute(
@@ -486,16 +486,33 @@ router.post('/api/orders', async (req, res, next) => {
       [custId, couponId, discountAmount, total, paymentType]
     );
 
-    const newOrderId = orderResult.orderId;
+    const newOrderId = orderResult.insertId;
 
     //2. insert all the items ordered into the order_item table, linking it to the newly created order
-    await db.execute(
-      `INSERT INTO order_item (orderId, skinId, unitPrice, quantity)
-      VALUES (?, ?, ?, ?)`,
-      [newOrderId, skinId, unitPrice, quantity]
+    const [items] = await db.execute(
+      `SELECT ci.skinId, ci.quantity, s.radianites
+       FROM cart_item ci
+       JOIN skin s ON ci.skinId = s.skinId
+       WHERE ci.custId = ?`,
+      [custId]
     );
 
-    res.redirect('/login');
+    for (const item of items) {
+      await db.execute(
+        `INSERT INTO order_item (orderId, skinId, unitPrice, quantity)
+         VALUES (?, ?, ?, ?)`,
+        [newOrderId, item.skinId, item.radianites, item.quantity]
+      );
+    
+    await db.execute(
+        `UPDATE skin SET stock = stock - ? WHERE skinId = ?`,
+        [item.quantity, item.skinId]
+      );
+    }
+
+    await db.execute('DELETE FROM cart_item WHERE custId = ?', [custId]);
+    res.json({ ok: true });
+    //res.redirect('/login');
   } catch (err) {
     next(err);
   }
@@ -517,7 +534,18 @@ router.get('/api/account', async (req, res, next) => {
 
     const [customer] = await db.execute('SELECT * FROM customer WHERE custId = ?', [custId]);
     const [address] = await db.execute('SELECT * FROM address WHERE custId = ?', [custId]);
-    const [orders] = await db.execute('SELECT * FROM orders WHERE custId = ?', [custId]);
+    //fetches all orders for user
+    const [orders] = await db.execute(
+      `SELECT o.orderId, o.placedAt, o.discountAmount, o.total, o.paymentType,
+              GROUP_CONCAT(CONCAT(s.skinName, ' (x', oi.quantity, ')') SEPARATOR ', ') AS items
+       FROM orders o
+       LEFT JOIN order_item oi ON o.orderId = oi.orderId
+       LEFT JOIN skin s ON oi.skinId = s.skinId
+       WHERE o.custId = ?
+       GROUP BY o.orderId
+       ORDER BY o.placedAt ASC`,
+      [custId]
+    );
 
     res.json({ customer: customer[0], address: address[0], orders });
   } catch (e) {

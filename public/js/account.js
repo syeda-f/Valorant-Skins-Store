@@ -5,11 +5,13 @@ async function loadAccount() {
 
     const { customer, address, orders } = await res.json();
 
+    //populate profile form fields
     document.getElementById('custName').value = customer.custName;
     document.getElementById('email').value = customer.email;
     document.getElementById('phone').value = customer.phone;
     document.getElementById('acceptsNotifications').checked = customer.acceptsNotifications == 1;
 
+    //populate shipping address form fields
     document.getElementById('houseNumber').value = address.houseNumber;
     document.getElementById('street').value = address.street;
     document.getElementById('landmark').value = address.landmark;
@@ -18,20 +20,20 @@ async function loadAccount() {
     document.getElementById('countryCode').value = address.countryCode;
     document.getElementById('postalCode').value = address.postalCode;
 
-    //order history
+    //render order history sequentially starting from 1
     const tbody = document.getElementById('orders-tbody');
-    tbody.innerHTML = orders.map(o => `
+    tbody.innerHTML = orders.map((o, index) => `
         <tr>
-            <td>${o.orderId}</td>
-            <td>${o.placedAt}</td>
-            <td>${o.discountAmount}</td>
+            <td>${index + 1}</td>
+            <td>${new Date(o.placedAt).toLocaleDateString()}</td>
+            <td>${o.items || '-'}</td>
             <td>${o.total}</td>
             <td>${o.paymentType}</td>
         </tr>
     `).join('');
 }
 
-//save prodile
+//handles profile form submission & sends updated details 
 document.getElementById('profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -48,7 +50,7 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
     if (res.ok) alert('profile updated!');
 });
 
-//save address
+//handles address form submission & sends updated address to server
 document.getElementById('address-form').addEventListener('submit', async (e) => {
     e.preventDefault();
 
