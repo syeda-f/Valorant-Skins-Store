@@ -499,6 +499,65 @@ router.post('/api/order', async (req, res, next) => {
   }
 });
 
+//route to render account page
+router.get('/account', (req, res) => {
+  if (!req.session || !req.session.user) {
+    return res.redirect('/login');
+  }
+  res.render('account');
+});
+
+
+//get profile, address & order details
+router.get('/api/account', async (req, res, next) => {
+  try {
+    const custId = req.session.user.custId;
+
+    const [customer] = await db.execute('SELECT * FROM customer WHERE custId = ?', [custId]);
+    const [address] = await db.execute('SELECT * FROM address WHERE custId = ?', [custId]);
+    const [orders] = await db.execute('SELECT * FROM orders WHERE custId = ?', [custId]);
+
+    res.json({ customer: customer[0], address: address[0], orders });
+  } catch (e) {
+    next(e);
+  }
+});
+
+//update profile
+router.put('/api/account', async (req, res, next) => {
+  try {
+    const custId = req.session.user.custId;
+    const { custName, email, phone, acceptsNotifications } = req.body; //extract new profile data
+
+    await db.execute(
+      'UPDATE customer SET custName = ?, email = ?, phone = ?, acceptsNotifications = ? WHERE custId = ?',
+      [custName, email, phone, acceptsNotifications, custId]
+    );
+
+    res.json({ ok: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
+//update address
+router.put('/api/account/address', async (req, res, next) => {
+  try {
+    const custId = req.session.user.custId;
+    const { houseNumber, street, landmark, cityName, regionName, countryCode, postalCode } = req.body;
+
+    await db.execute(
+      `UPDATE address SET houseNumber = ?, street = ?, landmark = ?, cityName = ?, regionName = ?, countryCode = ?, postalCode = ?
+       WHERE custId = ?`,
+      [houseNumber, street, landmark, cityName, regionName, countryCode, postalCode, custId]
+    );
+
+    res.json({ ok: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
 module.exports = router;
 
 // orderItemId INTEGER AUTO_INCREMENT PRIMARY KEY,

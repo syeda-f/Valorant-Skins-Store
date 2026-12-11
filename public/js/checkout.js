@@ -91,7 +91,7 @@ async function orderSummary() {
         <h6>Discount: - ${discountAmount}</h6>
         <h3>Total: ${total}</h3>
     `;
-    summary = html;
+    summary.innerHTML = html;
 }
 
 // confirm (alert: order placed successfully! redirect to home. add to orders, order_item. remove from stock.)

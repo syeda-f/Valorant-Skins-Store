@@ -23,13 +23,51 @@
                     <input type="phone" id="phone" name="phone" required>
                     <label>
                     <input type="checkbox" id="acceptsNotifications" name="acceptsNotifications"> receive notifications </label>
-
-            <h3>Shipping Address</h3>
-                
-                <button type="submit">save profile</button>
+                    <button type="submit">save profile</button>
             </form>
-        
+            <h3>Shipping Address</h3>
+                <form id="address-form">
+                    <label for="houseNumber">House / Building No. (optional):</label>
+                    <input type="number" id="houseNumber" name="houseNumber">
+                    <label for="street">Street:</label>
+                    <input type="text" id="street" name="street" maxlength="100" required>
+                    <label for="landmark">Landmark:</label>
+                    <input type="text" id="landmark" name="landmark" maxlength="100" required>
+                    <label for="cityName">City:</label>
+                    <input type="text" id="cityName" name="cityName" maxlength="50" required>
+                    <label for="regionName">Region / Province:</label>
+                    <input type="text" id="regionName" name="regionName" maxlength="50" required>
+                    <label for="countryCode">Country Code (2 letters):</label>
+                    <input type="text" id="countryCode" name="countryCode" maxlength="2" required>
+                    <label for="postalCode">Postal Code:</label>
+                    <input type="text" id="postalCode" name="postalCode" maxlength="8" required>
+                    <button type="submit">save address</button>
 
+                </form>
+                <br>
+
+            <h3>Order History</h3>
+            <table border="1" cellpadding="10" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Discount</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+            </table>
+        </main>
+
+        <%- include('partials/footer') %>
+        
+        <script src="/js/account.js"></script>
+    </body>
+
+</html>
 
 
 
