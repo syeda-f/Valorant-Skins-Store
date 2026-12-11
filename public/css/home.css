@@ -1,0 +1,10 @@
+#home-body{
+    background-color: #000000;
+    color:white;
+}
+.home img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;    
+
+}

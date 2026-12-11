@@ -67,10 +67,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 
-// payment method selection (Cash on Delivery simulation is enough)
-const form = document.getElementById('checkout-form');
-const selectedpayment = form.paymentmethod.value;
-
 // order summary/details (subtotal discount total)
 async function orderSummary() {
     const summary = document.getElementById('order-summary');
@@ -84,6 +80,10 @@ async function orderSummary() {
     const country = document.getElementById('countryCode').value;
     const postal = document.getElementById('postalCode').value;
 
+    const fullAddress = [house, street, landmark, city, region, country, postal]
+        .filter(Boolean)
+        .join(', ');
+
     let html = '';
     html += `
         <h4>Order Summary</h3>
@@ -93,6 +93,9 @@ async function orderSummary() {
     `;
     summary.innerHTML = html;
 }
+
+form.addEventListener('input', orderSummary);
+
 
 // confirm (alert: order placed successfully! redirect to home. add to orders, order_item. remove from stock.)
 orderBtn.addEventListener('click', async (e) => {
@@ -111,6 +114,8 @@ orderBtn.addEventListener('click', async (e) => {
     }
 });
 
+
+loadCheckout();
 
 // CREATE TABLE orders (
 //    orderId INTEGER AUTO_INCREMENT PRIMARY KEY,

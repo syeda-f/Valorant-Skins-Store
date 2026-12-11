@@ -11,9 +11,9 @@ async function loadSkins() {
                 const s = skins[i * 3 + j];
                 if (s) { //display the skin only if it exists (to avoid errors when there are less than 20 skins)
                     html += `
-                <td>
+                <td class="home">
                     <a href="/product/${s.skinId}">
-                        <img src="${s.imageOne}" alt="${s.skinName}" style="width: 100px; height: auto;">
+                        <img src="${s.imageOne}" alt="${s.skinName}">
                     </a>
                     ${s.skinName}
                     ${s.description}

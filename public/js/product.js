@@ -46,7 +46,7 @@ async function viewSkin() {
     //parse the JSON response 
     const { skin: s, reviews, loggedIn } = await res.json();
 
-    document.getElementById('title').textContent = s.skinName;
+    document.title=s.skinName;
 
     //set the heading and details section with the skin information
     document.getElementById('heading').innerHTML = `

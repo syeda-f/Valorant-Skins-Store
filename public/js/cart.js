@@ -19,7 +19,7 @@ async function loadCart() {
         <tr>
             <td> <img src="${c.imageOne}" style="width:40%" alt="${c.skinName}"> </td>
             <td> ${c.skinName} </td>
-            <td> <span> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="65" height="40"> </span> </td>
+            <td style="align-items:center;"> <span> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="15" height="15"> </span> </td>
             <td> ${c.stock} </td>
             <td>
                 <button type="button" onclick="updateQuantity(${c.cartItemId}, ${c.quantity + 1})"> + </button>
