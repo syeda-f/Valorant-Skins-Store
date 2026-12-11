@@ -1,10 +1,27 @@
 #home-body{
     background-color: #000000;
     color:white;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
 }
-.home img {
-    width: 300px;
-    height: auto;
-    border-radius: 10px;    
+.png {
+    width: 380px;
+    height: 200;
+    border-radius: 10px; 
+}
 
+table{
+    padding: 15px;
+    margin: 10px;
 }
+
+.grid{
+    box-shadow: 0 4px 8px 0 rgba(255, 0, 0, 0.2);
+    border: 2px solid #FF4655;
+    max-width: 300px;
+    margin: auto;
+    text-align: center;
+    font-family: 'Jersey 20', sans-serif;
+    justify-content: space-between;
+}
+

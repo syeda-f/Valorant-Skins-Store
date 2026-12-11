@@ -36,7 +36,6 @@ async function loadCheckout() {
     orderSummary();
 }
 
-
 // shipping address form (fetch & update)
 document.addEventListener('DOMContentLoaded', async () => {
     const res = await fetch(`/api/checkout/address`);
