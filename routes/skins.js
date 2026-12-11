@@ -527,7 +527,7 @@ router.get('/api/account', async (req, res, next) => {
 router.put('/api/account', async (req, res, next) => {
   try {
     const custId = req.session.user.custId;
-    const { custName, email, phone, acceptsNotifications } = req.body; //extract new profile data
+    const { custName, email, phone, acceptsNotifications } = req.body; //extract new prifile 
 
     await db.execute(
       'UPDATE customer SET custName = ?, email = ?, phone = ?, acceptsNotifications = ? WHERE custId = ?',
