@@ -5,23 +5,41 @@
     font-size: 20px;
 }
 .png {
-    width: 380px;
-    height: 200;
-    border-radius: 10px; 
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    display:block; 
+}
+.png:hover{
+    box-shadow: 2px 2px 15px #FF4655;
 }
 
 table{
     padding: 15px;
-    margin: 10px;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 34px;
 }
 
 .grid{
     box-shadow: 0 4px 8px 0 rgba(255, 0, 0, 0.2);
-    border: 2px solid #FF4655;
-    max-width: 300px;
+    border: 1px solid #FF4655;
+    max-width: 380px;
     margin: auto;
     text-align: center;
-    font-family: 'Jersey 20', sans-serif;
-    justify-content: space-between;
+    font-family: 'Jersey 10', sans-serif;
+    padding: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
+.p{
+    margin: 0 0 10px;
+}
+
+.price{
+    display: inline-flex;
+    align-items: center;
+}

@@ -1,17 +1,34 @@
-body {
-    font-family: Arial;
-    margin: 0;
+#about-body {
+    background-color: #000000;
+    color:white;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
 }
 
 * {
     box-sizing: border-box; 
 }
 
-img { vertical-align: middle; }
+img { 
+    vertical-align: middle;
+}
 
 .container {
     position: relative;
-    max-width: 75%;
+    max-width: 50%;
+}
+
+.div1{
+    display: flex;
+    align-items: flex-start;
+    gap: 72px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info{
+    flex: 1;
+    min-width: 0;
 }
 
 .mySlides { display: none; }
@@ -52,7 +69,7 @@ img { vertical-align: middle; }
     text-align: center;
     background-color: #222;
     padding: 2px 16px;
-    color: white;
+    color: #FF4655;;
 }
 
 .row:after {
@@ -69,3 +86,28 @@ img { vertical-align: middle; }
 .demo { opacity: 0.6; }
 
 .active, .demo:hover { opacity: 1; }
+
+.price{
+    display: inline-flex;
+    align-items: center;
+}
+
+.info a:link, .info a:visited {
+    text-decoration: none;
+    color: #FF4655;
+}
+
+
+.info a:hover {
+    text-decoration: underline;
+}
+
+.class1 {
+    border-radius: 12px;
+    border: 1px solid #333333;
+    font-size: 13px;
+    padding: 5px 5px;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
+    color: #FF4655;
+}

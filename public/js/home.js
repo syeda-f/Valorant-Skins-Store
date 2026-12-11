@@ -4,7 +4,7 @@ async function loadSkins() {
     const tbody = document.querySelector('tbody');
     let html = '';
     // (grid w/ image, name, summarized details, price) `
-    //create a grid layout with 5 rows and 4 columns
+    //create a grid layout with 7 rows and 3 columns
         for (let i = 0; i < 7; i++) { 
             html += '<tr>'; 
             for (let j = 0; j < 3; j++) { 
@@ -17,11 +17,13 @@ async function loadSkins() {
                     <a href="/product/${s.skinId}">
                         <img class="png" src="${s.imageOne}" alt="${s.skinName}">
                     </a>
-                    <p style="font-size: 35px">${s.skinName}</p>
-                    ${s.description}
                     <br>
-                    ${s.radianites} 
-                    <img src="/images/radianites.png" alt="Radianites" width="20" height="20">
+                    <p class="p" style="font-size: 40px">${s.skinName}</p>
+                    <span class="price" style="font-size: 30px; gap:4px;">${s.radianites}
+                    <img src="/images/radianites.png" alt="Radianites" width="28" height="28">
+                    </span>
+                    <br><br>
+                    <p class="p" style="font-size: 15px"> ${s.description} </p>
                     </div>
                 </td>
             `;
