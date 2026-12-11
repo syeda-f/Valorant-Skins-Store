@@ -1,21 +1,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
 
 <div id="div1">
 <header class="header">
-  <h1 style="font-family:fleur de leah, cursive;"><a href="/">Valorina</a></h1>
+  <a href="/" class="logo">
+    <img src="/images/radianites.png" alt="Radianites" width="40" height="40">
+    <h1 style="font-family: black ops one, cursive;"> Valorina</h1>
+  </a>
 
   <form id="headerSearchForm" action="/search" method="GET">
-    <input type="text" id="headerSearchInput" name="q" placeholder="Search skins or weapons..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+    <input type="text" id="headerSearchInput" name="q" placeholder="    Search for skins or weapons..." value="<%= typeof q !== 'undefined' ? q : '' %>" style="align-items:center;">
     <select name="category">
       <option value="">All Categories</option>
       <option value="Melee" <%= typeof category !== 'undefined' && category === 'Melee' ? 'selected' : '' %>>Melee</option>
       <option value="Sidearms" <%= typeof category !== 'undefined' && category === 'Sidearms' ? 'selected' : '' %>>Sidearms</option>
       <option value="Primary" <%= typeof category !== 'undefined' && category === 'Primary' ? 'selected' : '' %>>Primary</option>
     </select>
-    <button type="submit">Search</button>
-    <button type="button" id="voiceSearchBtn"><img src="/images/mic.png" width="10px" height="10px"></button>
+    <button type="submit" >Search</button>
+    <button type="button" id="voiceSearchBtn"><img src="/images/mic.png" width="12px" height="12px"></button>
   </form>
 </header>
   <nav>
