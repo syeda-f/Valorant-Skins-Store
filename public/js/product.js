@@ -50,13 +50,11 @@ async function viewSkin() {
 
     //set the heading and details section with the skin information
     document.getElementById('heading').innerHTML = `
-      ${s.skinName} &nbsp;&nbsp;&nbsp;&nbsp;
-      <span>
-        ${s.radianites} <img src="/images/radianites.png" alt="Radianites" width="65" height="40">
-      </span>
+      ${s.skinName}
     `;
 
     document.getElementById('details').innerHTML = `
+    <div class="div1">
       <div class="container">
         <div class="mySlides">
           <div class="numbertext">1 / 3</div>
@@ -93,10 +91,18 @@ async function viewSkin() {
         </div>
       </div>
 
+      <div class="info">
+      <span class="price" style="font-size: 40px; gap:5px;">${s.radianites}
+        <img src="/images/radianites.png" alt="Radianites" width="34" height="34">
+      </span>
+      <br><br>
       <p>${s.description}</p>
-      <p><strong>Category:</strong> ${s.category}</p>
-      <p><strong>Stock:</strong> ${s.stock > 0 ? s.stock : 'Out of Stock'}</p>
-      <p><strong>Rating:</strong> ${s.rating}</p>
+      <br>
+      <p>Category: ${s.category}
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      Stock: ${s.stock > 0 ? s.stock : 'Out of Stock'}
+      &nbsp;&nbsp;|&nbsp;&nbsp;  
+      Rating: ${s.rating}</p>
 
       ${s.stock <= 0 //if the skin is in stock, show the add to cart form if the user is logged in, otherwise show a login link
         ? ''
@@ -104,19 +110,25 @@ async function viewSkin() {
           ? `<form action="/cart/add" method="POST">
               <input type="hidden" name="skinId" value="${s.skinId}">
               <label for="quantity">Quantity:</label>
-              <input type="number" id="quantity" name="quantity" min="1" max="${s.stock}" value="1" required>
-              <button type="submit">Add to Cart</button>
+              <input class="class1" type="number" id="quantity" name="quantity" min="1" max="${s.stock}" value="1" required>
+              <button class="class1" type="submit">Add to Cart</button>
             </form>`
           : `<a href="/login?flash=Please+log+in+to+add+items+to+your+cart.">Log in</a> to add this item to your cart.`
       }
-
+      
+      <br><br>
       <h2>Reviews</h2>
       <div>
         ${reviews.length > 0 //display the reviews if they exist, otherwise show a message indicating that there are no reviews yet
-          ? reviews.map(r => `<p><strong>${r.custName}</strong>: ${r.comment} - ${r.stars} stars</p>`).join('')
+          ? reviews.map(r => `<p><strong>${r.custName}</strong>: ${r.comment} - ${'⭐'.repeat(r.stars)} </p>`).join('')
           : '<p>No reviews yet.</p>'
         }
       </div>
+      <p><a href="/">Back to Home</a></p>
+      </div>
+    </div>
+    <br><br><br><br><br>
+    
     `;
     showSlides(slideIndex);
     
