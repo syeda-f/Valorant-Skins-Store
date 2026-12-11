@@ -17,7 +17,8 @@ input {
   border-radius: 20px;
   border: 1px solid rgb(0, 0, 0);
   width: 300px;
-  padding: 5px 5px;
+  padding: 8px 8px;
+  
 }
 
 ul {
@@ -72,7 +73,13 @@ body {
 #headerSearchForm {
   display: flex;
   align-items: center;
-  gap: 15px;                       
+  gap: 15px;          
+  padding-left: 10px;             
+}
+
+input::placeholder {
+  font-family: 'Jersey 20', sans-serif;
+  font-size: 17px;
 }
 
 button, select {
@@ -80,4 +87,7 @@ button, select {
   border: 1px solid black;
   font-size: 13px;
   padding: 5px 5px;
+  font-family: 'Jersey 20', sans-serif; 
+  font-size: 20px;
 }
+
