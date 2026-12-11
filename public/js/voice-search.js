@@ -55,7 +55,8 @@ if (voiceBtn && searchForm && searchInput) {
     recognition.addEventListener('end', () => {
       //when the recognition ends, reset the UI to indicate that it's no longer listening
       listening = false;
-      voiceBtn.textContent = 'Mic';
+      // voiceBtn.textContent = 'Mic';
+      voiceBtn.innerHTML = '<img src="/images/mic.png" width="12px" height="12px">';
     });
   }
 }
