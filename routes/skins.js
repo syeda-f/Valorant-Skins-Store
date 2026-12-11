@@ -413,23 +413,6 @@ router.get('/checkout', (req, res) => {
   res.render('checkout');
 });
 
-router.get('/api/checkout/address', async (req, res, next) => {
-  try {
-    if (!req.session || !req.session.user) {
-      return res.status(401).json({error: 'not loggedin!'});
-    }
-    const cust_id = req.session.user.custId;
-    const [rows] = await db.execute(
-      'SELECT houseNumber, street, landmark, cityName, regionName, countryCode, postalCode FROM address WHERE custId = ?',
-      [cust_id]
-    );
-    res.json({address: rows[0], loggedIn: true});
-
-  } catch (e) {
-    next(e);
-  }
-
-});
 
 //to check if coupon code is valid & calculate discount
 router.post('/api/checkout/coupon', async (req, res, next) => {
@@ -442,7 +425,7 @@ router.post('/api/checkout/coupon', async (req, res, next) => {
     const subtotal = Number(req.body.subtotal);
 
     const [rows] = await db.execute(
-      'SELECT couponId, code, discountPercent FROM coupon WHERE code = ? AND expires > NOW()', 
+      'SELECT couponId, code, discountPercent FROM coupon WHERE code = ? AND expiresAt > NOW()', 
       [code]
     );
 
@@ -464,8 +447,27 @@ router.post('/api/checkout/coupon', async (req, res, next) => {
 
 });
 
+router.get('/api/checkout/address', async (req, res, next) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({error: 'not loggedin!'});
+    }
+    const cust_id = req.session.user.custId;
+    const [rows] = await db.execute(
+      'SELECT houseNumber, street, landmark, cityName, regionName, countryCode, postalCode FROM address WHERE custId = ?',
+      [cust_id]
+    );
+    res.json({address: rows[0], loggedIn: true});
+
+  } catch (e) {
+    next(e);
+  }
+
+});
+
+
 //to add order to orders and ordered items to order_item
-router.post('/api/order', async (req, res, next) => {
+router.post('/api/orders', async (req, res, next) => {
   try {
     if (!req.session || !req.session.user) {
       return res.status(401).json({ error: 'Please log in' });

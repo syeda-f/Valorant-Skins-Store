@@ -2,6 +2,9 @@ let subtotal = 0;
 let discountAmount = 0;
 let appliedCoup = '';
 
+const form = document.getElementById('checkout-form');
+const orderBtn = document.getElementById('orderBtn');
+
 // Display logged-in users products from cart
 async function loadCheckout() {
     const res = await fetch('/api/cart');
@@ -11,24 +14,43 @@ async function loadCheckout() {
     }
     const { cart_item } = await res.json(); //destructure the checkout_item array from the response
     const tbody = document.querySelector('tbody');
+
     if (cart_item.length === 0){
         tbody.innerHTML = ''; //clear the table body if the cart was empty
         document.getElementById('checkout-message').textContent = 'Cart is Empty!';
         return;
     }
     document.getElementById('checkout-message').textContent = '';
-    tbody.innerHTML = cart_item.map(c => `
-        <tr>
-            <td> <img src="${c.imageOne}" style="width:30%" alt="${c.skinName}"> </td>
-            <td> ${c.skinName} </td>
-            <td> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="20" height="20"> </td>
-            <td> ${c.quantity} </td>
-        </tr>
-`).join('');
-
+    
+    tbody.innerHTML = cart_item.map(c => {
+        subtotal += Number(c.radianites) * Number(c.quantity);
+        return `
+            <tr>
+                <td> <img src="${c.imageOne}" style="width:30%" alt="${c.skinName}"> </td>
+                <td> ${c.skinName} </td>
+                <td> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="20" height="20"> </td>
+                <td> ${c.quantity} </td>
+            </tr>
+        `;
+    }).join('');
+    orderSummary();
 }
 
-loadCheckout();
+
+// shipping address form (fetch & update)
+document.addEventListener('DOMContentLoaded', async () => {
+    const res = await fetch(`/api/checkout/address`);
+    const { address } = await res.json();
+    document.getElementById('houseNumber').value = address.houseNumber;
+    document.getElementById('street').value = address.street;
+    document.getElementById('landmark').value = address.landmark;
+    document.getElementById('cityName').value = address.cityName;
+    document.getElementById('regionName').value = address.regionName;
+    document.getElementById('countryCode').value = address.countryCode;
+    document.getElementById('postalCode').value = address.postalCode;
+
+    orderSummary();
+});
 
 // discount/coupon code application (fetch)
 async function applyCoupon() {
@@ -37,7 +59,7 @@ async function applyCoupon() {
     const res = await fetch('/api/checkout/coupon', { 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: subtotal })
+        body: JSON.stringify({ code: code.value, subtotal })
     });
 
     const result = await res.json(); 
@@ -52,20 +74,6 @@ async function applyCoupon() {
     }
     orderSummary(); //refresh the order summary after applying the coupon
 }
-
-// shipping address form (fetch & update)
-document.addEventListener('DOMContentLoaded', async () => {
-    const res = await fetch(`/api/checkout/address`);
-    const { address } = await res.json();
-    document.getElementById('houseNumber').value = address.houseNumber;
-    document.getElementById('street').value = address.street;
-    document.getElementById('landmark').value = address.landmark;
-    document.getElementById('cityName').value = address.cityName;
-    document.getElementById('regionName').value = address.regionName;
-    document.getElementById('countryCode').value = address.countryCode;
-    document.getElementById('postalCode').value = address.postalCode;
-});
-
 
 // order summary/details (subtotal discount total)
 async function orderSummary() {
@@ -84,14 +92,14 @@ async function orderSummary() {
         .filter(Boolean)
         .join(', ');
 
-    let html = '';
-    html += `
+    summary.innerHTML = `
         <h4>Order Summary</h3>
-        <h6>Subtotal: ${subtotal}</h6>
-        <h6>Discount: - ${discountAmount}</h6>
-        <h3>Total: ${total}</h3>
+        <h5>Subtotal: ${subtotal}</h5>
+        <h5>Discount: - ${discountAmount}</h5>
+        <h4>Total: ${total}</h4>
+        <p><strong>Shipping Address: </strong>${fullAddress}</p>
     `;
-    summary.innerHTML = html;
+    
 }
 
 form.addEventListener('input', orderSummary);
