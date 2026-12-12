@@ -1,6 +1,6 @@
-# Valorina
+# Valorina Inc. 
 
-intro
+Valorina Inc. is an e-commerce website that sells weapon skins for Valorant, a character-based tactical first-person shooter.
 
 ## Features
 
