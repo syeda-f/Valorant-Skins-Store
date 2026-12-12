@@ -13,8 +13,7 @@ Valorina Inc. is an e-commerce website that sells weapon skins for Valorant, a c
 * Weapon types: Melee, Classic, Shorty, Frenzy, Ghost, Bandit, Sheriff, Stinger, Spectre, Bulldog, Bucky, Judge, Vandal, Phantom, Guardian, Operator, Marshal, Warden, Ares and Odin
 * Skin details with images, description, price, stock, reviews and rating
 * Adding and managing cart items
-* Checkout with coupon codes
-* Order placement
+* Checkout
 * About Us page, Contact Us page, Frequently Asked Questions (FAQ) page
 
 
