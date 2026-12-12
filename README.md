@@ -67,6 +67,13 @@ The project requires Node.js and a MySQL server.
    ```bash
    node server.js
    ```
+## Coupon Codes
+ 
+| Code | Discount | Status |
+| --- | --- | --- |
+| `WELCOME10` | 10% | Valid until the end of 2027 |
+| `SKIN20` | 20% | Valid until the end of 2027 |
+| `EXPIRED50` | 50% | Expired (included for testing) |
 
 ## Project Structure
  
