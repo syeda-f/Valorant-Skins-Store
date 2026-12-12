@@ -96,7 +96,7 @@ async function orderSummary() {
     summary.innerHTML = `
         <h4>Order Summary</h3>
         <h5>Subtotal: ${subtotal}</h5>
-        <h5>Discount: - ${discountAmount}</h5>
+        <h5>Discount: ${discountAmount}</h5>
         <h4>Total: ${total}</h4>
         <p><strong>Shipping Address: </strong>${fullAddress}</p>
     `;

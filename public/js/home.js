@@ -29,7 +29,7 @@ async function loadSkins() {
             `;
         } 
     }
-        html += '</tr>'; //close the row after 4 columns
+        html += '</tr>'; //close the row after 3 columns
     }
     tbody.innerHTML = html; //set the innerHTML of the tbody to the generated HTML
 }

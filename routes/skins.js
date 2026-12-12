@@ -122,15 +122,15 @@ router.get('/faq', (req, res) => {
   res.render('faq', { title: 'FAQ' });
 });
 
-//rate limiter for login attempts (max 4 failed attempts in 17 minutes)
+//rate limiter for login attempts (max 4 failed attempts in 14 minutes)
 const login_limit = rateLimit({
-  windowMs: 17 * 60 * 1000, //time window of 17 minutes
+  windowMs: 14 * 60 * 1000, //time window of 14 minutes
   max: 4,  //maximum number of failed attempts allowed
   skipSuccessfulRequests: true,  //only count failed attempts
   handler: (req, res) =>
     res.status(429).render('login', {
       title: 'Log In',
-      errors: ['Too many failed attempts!!! Please try again in 17 minutes.'],
+      errors: ['Too many failed attempts!!! Please try again in 14 minutes.'],
       values: {},
       flash: '',
     }),
@@ -590,8 +590,3 @@ router.put('/api/account/address', async (req, res, next) => {
 
 module.exports = router;
 
-// orderItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
-//    orderId INTEGER NOT NULL,
-//    skinId INTEGER NOT NULL,
-//    unitPrice INTEGER NOT NULL,
-//    quantity INTEGER NOT NULL,

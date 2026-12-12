@@ -4,7 +4,7 @@ const searchForm = document.getElementById('headerSearchForm');
 const searchInput = document.getElementById('headerSearchInput');
 const voiceStatus = document.getElementById('voiceStatus');
 
-//check if the browser supports the Web Speech API
+// the Web Speech API
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 //run the voice search functionality only if the elements exist and the browser supports it

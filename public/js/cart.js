@@ -41,7 +41,7 @@ async function deleteItem(id) {
     if (res.ok) {
     loadCart();
     } else {
-        alert('couldnt remove item');
+        alert('Could not remove item');
     }
 }
 
@@ -67,28 +67,3 @@ async function updateQuantity(id, updatedQuantity){
 }
 
 loadCart();
-// async function deleteItem(cartItemId){
-//     //const deleteBtn = document.getElementById('deleteBtn');
-//     //deleteBtn.addEventListener('click', async () => {
-//     //const selectedId = cartItemId;
-//     if (!confirm('Are you sure you want to delete this item?')) return;
-//     const res = await fetch(`/api/cart/${cartItemId}`, { method: 'DELETE' });
-//     if (res.ok) {
-//         alert('Cart Item deleted successfully');
-//         loadCart();
-//     } else {
-//         alert('kys!!! loserr. couldnt delete itemim ur baby. u lagging')
-//     }
-//     //});
-// }
-
-
-// CREATE TABLE cart_item (
-//    cartItemId INTEGER AUTO_INCREMENT PRIMARY KEY,
-//    custId INTEGER NOT NULL,
-//    skinId INTEGER NOT NULL,
-//    quantity INTEGER NOT NULL DEFAULT 1,"
-//    UNIQUE (custId, skinId),
-//    FOREIGN KEY (custId) REFERENCES customer(custId) ON DELETE CASCADE,
-//    FOREIGN KEY (skinId) REFERENCES skin(skinId) ON DELETE CASCADE
-// );

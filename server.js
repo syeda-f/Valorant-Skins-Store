@@ -19,13 +19,13 @@ const session_store = new sql_store({}, db);
 //uses express-session middleware to manage user sessions
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || 'valorina-secret-key',
+    secret: process.env.SESSION_SECRET,
     store: session_store,
     resave: false,
     saveUninitialized: false,
     cookie: {
       secure: false, 
-      maxAge: 1000 * 60 * 21, //keep the user logged in for 21 minutes
+      maxAge: 1000 * 60 * 19, //keep the user logged in for 19 minutes
     },
   })
 );
