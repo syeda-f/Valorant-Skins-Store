@@ -1,10 +1,3 @@
-<!-- Display logged-in users products from cart
-discount/coupon code application (fetch)
-shipping address form (fetch & update)
-payment method selection (Cash on Delivery simulation is enough)
-order summary/details (address subtotal discount total)
-confirm (alert: order placed successfully! redirect to home. add to orders, order_item. remove from stock.) -->
-
 <!-- Checkout Page (/checkout) - Display selected products from cart, total amount, discount/coupon application, shipping address form, payment method selection, order summary -->
 
 <!DOCTYPE html>
@@ -14,13 +7,14 @@ confirm (alert: order placed successfully! redirect to home. add to orders, orde
     <meta charset="UTF-8">
     <title>Valorina Inc.</title>    
     <link rel="icon" href="/images/radianites.png" type="image/x-icon">
-    <link rel="stylesheet" href="/css/cart.css">
+    <link rel="stylesheet" href="/css/checkout.css">
     <link rel="stylesheet" href="/css/header.css">
 </head>
 
-<body>
+<body id="checkout-body">
 
     <%- include('partials/header') %>
+    <main>
 
     <h1>Checkout</h1>
     <p id="checkout-message"></p>
@@ -52,35 +46,36 @@ confirm (alert: order placed successfully! redirect to home. add to orders, orde
     <form id="checkout-form">
         <h3>Shipping Address</h3>
         <label for="houseNumber">House / Building No. (optional)</label>
-        <input type="number" id="houseNumber" name="houseNumber" value="<%= typeof values !== 'undefined' ? (values.houseNumber || '') : '' %>"><br>
+        <input type="number" id="houseNumber" name="houseNumber" value="<%= typeof values !== 'undefined' ? (values.houseNumber || '') : '' %>"><br><br>
         <label for="street">Street</label>
-        <input type="text" id="street" name="street" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.street || '') : '' %>" required><br>
+        <input type="text" id="street" name="street" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.street || '') : '' %>" required><br><br>
         <label for="landmark">Landmark</label>
-        <input type="text" id="landmark" name="landmark" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.landmark || '') : '' %>" required><br>
+        <input type="text" id="landmark" name="landmark" maxlength="100" value="<%= typeof values !== 'undefined' ? (values.landmark || '') : '' %>" required><br><br>
         <label for="cityName">City</label>
-        <input type="text" id="cityName" name="cityName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.cityName || '') : '' %>" required><br>
+        <input type="text" id="cityName" name="cityName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.cityName || '') : '' %>" required><br><br>
         <label for="regionName">Region / Province</label><br>
-        <input type="text" id="regionName" name="regionName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.regionName || '') : '' %>" required><br>
+        <input type="text" id="regionName" name="regionName" maxlength="50" value="<%= typeof values !== 'undefined' ? (values.regionName || '') : '' %>" required><br><br>
         <label for="countryCode">Country Code (2 letters, e.g. SA)</label>
-        <input type="text" id="countryCode" name="countryCode" maxlength="2" value="<%= typeof values !== 'undefined' ? (values.countryCode || '') : '' %>" required><br>
+        <input type="text" id="countryCode" name="countryCode" maxlength="2" value="<%= typeof values !== 'undefined' ? (values.countryCode || '') : '' %>" required><br><br>
         <label for="postalCode">Postal Code</label>
-        <input type="text" id="postalCode" name="postalCode" maxlength="8" value="<%= typeof values !== 'undefined' ? (values.postalCode || '') : '' %>" required><br>
+        <input type="text" id="postalCode" name="postalCode" maxlength="8" value="<%= typeof values !== 'undefined' ? (values.postalCode || '') : '' %>" required><br><br>
 
         <div id="order-summary"></div>
 
         <h3>Payment Method</h3>
-        <label><input type="radio" name="paymentmethod" value="Cash" onchange="orderSummary()" checked> Cash on Delivery</label> 
-        <label><input type="radio" name="paymentmethod" value="Card" onchange="orderSummary()">Card</label>
-        <label><input type="radio" name="paymentmethod" value="Kidney" onchange="orderSummary()">Kidney</label>
-        <label><input type="radio" name="paymentmethod" value="Biryani" onchange="orderSummary()">Biryani</label>
-        <label><input type="radio" name="paymentmethod" value="Kalakhand" onchange="orderSummary()">Kalakhand</label>
+        <label><input style="width:20px" type="radio" name="paymentmethod" value="Cash" onchange="orderSummary()" checked> Cash on Delivery</label> 
+        <label><input style="width:20px" type="radio" name="paymentmethod" value="Card" onchange="orderSummary()">Card</label>
+        <label><input style="width:20px" type="radio" name="paymentmethod" value="Kidney" onchange="orderSummary()">Kidney</label>
+        <label><input style="width:20px" type="radio" name="paymentmethod" value="Biryani" onchange="orderSummary()">Biryani</label>
+        <label><input style="width:20px" type="radio" name="paymentmethod" value="Kalakhand" onchange="orderSummary()">Kalakhand</label>
 
         <br><br>
 
         <button type="button" id="orderBtn">Place Order</button>
     
     </form>
-    
+    </main>
+
     <%- include('partials/footer') %>
 
     <script src="/js/checkout.js"></script>

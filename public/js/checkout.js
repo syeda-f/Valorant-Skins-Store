@@ -27,7 +27,7 @@ async function loadCheckout() {
     tbody.innerHTML = cart_item.map(c => {
         subtotal += Number(c.radianites) * Number(c.quantity);
         return `
-            <tr>
+            <tr class="checkout-tr">
                 <td> <img src="${c.imageOne}" style="width:30%" alt="${c.skinName}"> </td>
                 <td> ${c.skinName} </td>
                 <td> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="20" height="20"> </td>

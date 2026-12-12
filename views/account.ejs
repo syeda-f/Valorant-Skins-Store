@@ -9,41 +9,41 @@
         <link rel="stylesheet" href="/css/header.css">
     </head>
     
-    <body>
+    <body class="acc-body">
         <%- include('partials/header') %>
 
         <main>
-            <h1>My Account</h1>
+            <h1 style="color: #FF4655;">My Account</h1>
             <p id="account-message"></p>
 
             <h2>Profile Information</h2>
             <form id="profile-form">
                     <label for="custName">Name:</label>
-                    <input type="text" id="custName" name="custName" required>
+                    <input type="text" id="custName" name="custName" required><br><br>
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" required><br><br>
                     <label for="phone">Phone:</label>
-                    <input type="phone" id="phone" name="phone" required>
+                    <input type="phone" id="phone" name="phone" required><br><br>
                     <label>
-                    <input type="checkbox" id="acceptsNotifications" name="acceptsNotifications"> receive notifications </label>
+                    <input style="width: 20px;" type="checkbox" id="acceptsNotifications" name="acceptsNotifications"> receive notifications </label><br><br>
                     <button type="submit">Save profile</button>
             </form>
             <h3>Shipping Address</h3>
                 <form id="address-form">
                     <label for="houseNumber">House / Building No. (optional):</label>
-                    <input type="number" id="houseNumber" name="houseNumber">
+                    <input type="number" id="houseNumber" name="houseNumber"><br><br>
                     <label for="street">Street:</label>
-                    <input type="text" id="street" name="street" maxlength="100" required>
+                    <input type="text" id="street" name="street" maxlength="100" required><br><br>
                     <label for="landmark">Landmark:</label>
-                    <input type="text" id="landmark" name="landmark" maxlength="100" required>
+                    <input type="text" id="landmark" name="landmark" maxlength="100" required><br><br>
                     <label for="cityName">City:</label>
-                    <input type="text" id="cityName" name="cityName" maxlength="50" required>
+                    <input type="text" id="cityName" name="cityName" maxlength="50" required><br><br>
                     <label for="regionName">Region / Province:</label>
-                    <input type="text" id="regionName" name="regionName" maxlength="50" required>
+                    <input type="text" id="regionName" name="regionName" maxlength="50" required><br><br>
                     <label for="countryCode">Country Code (2 letters):</label>
-                    <input type="text" id="countryCode" name="countryCode" maxlength="2" required>
+                    <input type="text" id="countryCode" name="countryCode" maxlength="2" required><br><br>
                     <label for="postalCode">Postal Code:</label>
-                    <input type="text" id="postalCode" name="postalCode" maxlength="8" required>
+                    <input type="text" id="postalCode" name="postalCode" maxlength="8" required><br><br>
                     <button type="submit">Save address</button>
 
                 </form>
