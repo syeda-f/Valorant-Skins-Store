@@ -1,0 +1,24 @@
+#reg-body{
+    background-color: #000000;
+    color:white;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
+}
+
+main{
+    padding: 0px 30px;
+}
+
+#reg-body label{
+    color: #FF4655;
+}
+
+#reg-body button{
+    border-radius: 12px;
+    border: 1px solid #333333;
+    font-size: 13px;
+    padding: 5px 5px;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
+    color: #FF4655;
+}

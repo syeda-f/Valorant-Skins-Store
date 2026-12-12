@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <title>Valorina Inc.</title>
   <link rel="icon" href="/images/radianites.png" type="image/x-icon">
-  <link rel="stylesheet" href="/css/contact.css">
+  <link rel="stylesheet" href="/css/aboutfaqcontact.css">
   <link rel="stylesheet" href="/css/header.css">
 </head>
   
-<body>
+<body class="afc-body">
 
 <%- include('partials/header') %>
 
 <main>
-  <h1>Contact Us</h1>
+  <h1 class="afc-h">Contact Us</h1>
   <p>Questions about a skin or an order? Send us a message and we shall get back to you.</p>
 
   <% if (sent) { %>
@@ -47,9 +47,9 @@
 
   <% } %>
 
-  <h2>Other ways to reach us out</h2>
+  <h2 class="afc-h">Other ways to reach us out</h2>
   <ul>
-    <li>Check the <a href="/faq">FAQ</a> for quick answers</li>
+    <li>Check the <a class="afc-link" href="/faq">FAQ</a> for quick answers</li>
     <li>Email: contact@valorina.com.sa</li>
   </ul>
 </main>

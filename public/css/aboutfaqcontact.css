@@ -1,0 +1,42 @@
+main{
+    padding: 0px 30px;
+}
+
+.afc-body{
+    background-color: #000000;
+    color:white;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
+}
+
+.afc-h{
+    color:#FF4655;
+}
+
+.afc-link{
+    /* text-decoration: none; */
+    color: white;
+}
+
+.afc-link:hover{
+    text-decoration: underline;
+    color: #FF4655;
+}
+
+.afc-body label{
+    color: #FF4655;
+}
+
+.afc-body button{
+    border-radius: 12px;
+    border: 1px solid #333333;
+    font-size: 13px;
+    padding: 5px 5px;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
+    color: black;
+}
+
+#faq p{
+    color: #FF4655;
+}

@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <title>Valorina Inc.</title>
   <link rel="icon" href="/images/radianites.png" type="image/x-icon">
-  <link rel="stylesheet" href="/css/faq.css">
+  <link rel="stylesheet" href="/css/aboutfaqcontact.css">
   <link rel="stylesheet" href="/css/header.css">
 </head>
   
-<body>
+<body class="afc-body" id="faq">
 
 <%- include('partials/header') %>
 
 <main>
-  <h1>Frequently Asked Questions</h1>
+  <h1 class="afc-h">Frequently Asked Questions</h1>
 
-  <h2>Orders</h2>
+  <h2 class="afc-h">Orders</h2>
 
   <details>
     <summary><strong>How do I place an order?</strong></summary>
-    <p><a href="/login">Log in</a> to your account, add your favorite weapon skins to your cart, and click <strong>Checkout</strong>. Review your shipping address, select a payment method, and click <strong>Place Order</strong>.</p>
+    <p><a class="afc-link" href="/login">Log in</a> to your account, add your favorite weapon skins to your cart, and click <strong>Checkout</strong>. Review your shipping address, select a payment method, and click <strong>Place Order</strong>.</p>
   </details>
 
   <details>
@@ -29,10 +29,10 @@
 
   <details>
     <summary><strong>Where can I see my past orders?</strong></summary>
-    <p>Visit your <a href="/account">Account</a> page while logged in to view your previous purchases, applied discounts, and totals.</p>
+    <p>Visit your <a class="afc-link" href="/account">Account</a> page while logged in to view your previous purchases, applied discounts, and totals.</p>
   </details>
 
-  <h2>Payment &amp; Delivery</h2>
+  <h2 class="afc-h">Payment &amp; Delivery</h2>
 
   <details>
     <summary><strong>What currency does Valorina Inc. use?</strong></summary>
@@ -49,7 +49,7 @@
     <p>Your saved shipping address loads automatically on the Checkout page. You can edit your street, landmark, city, region, country code, or postal code right before clicking <strong>Place Order</strong>, and your address will update automatically.</p>
   </details>
 
-  <h2>Using the site</h2>
+  <h2 class="afc-h">Using the site</h2>
 
   <details>
     <summary><strong>Do I need an account to browse skins?</strong></summary>
@@ -61,8 +61,8 @@
     <p>You can search by skin name, weapon name (like <em>Vandal</em> or <em>Phantom</em>), or category (like <em>Primary</em> or <em>Melee</em>). The search bar is case-insensitive, and even catches common spelling typos. Click the <strong>Mic</strong> button in the header to search using your voice.</p>
   </details>
 
-  <h2>Still stuck?</h2>
-  <p>Send us a message on the <a href="/contact">contact page</a>.</p>
+  <h2 class="afc-h">Still stuck?</h2>
+  <p style="color: white;">Send us a message on the <a class="afc-link" href="/contact">contact page</a>.</p>
 </main>
 
 <%- include('partials/footer') %>

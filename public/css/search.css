@@ -1,0 +1,52 @@
+#search-body{
+    background-color: #000000;
+    color:white;
+    font-family: 'Jersey 20', sans-serif; 
+    font-size: 20px;
+}
+
+main{
+    padding: 0px 30px;
+}
+
+.skin-card{
+    box-shadow: 0 4px 8px 0 rgba(255, 0, 0, 0.2);
+    border: 1px solid #FF4655;
+    max-width: 80%;
+    /* margin: auto; */
+    text-align: left;
+    font-family: 'Jersey 10', sans-serif;
+    padding: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+span{
+    display: inline-flex;
+    align-items: center;
+}
+
+.search-link{
+    /* text-decoration: none; */
+    color: white;
+}
+
+.search-link:hover{
+    text-decoration: underline;
+    color: #FF4655;
+}
+
+p{
+    color:#FF4655;
+}
+.search-pic {
+    width: 45%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    display:block; 
+}
+.search-pic:hover{
+    box-shadow: 2px 2px 15px #FF4655;
+}

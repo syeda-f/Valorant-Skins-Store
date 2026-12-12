@@ -11,31 +11,25 @@
   <link rel="stylesheet" href="/css/header.css">
 </head>
 
-<body>
+<body id="cart-body">
 
   <%- include('partials/header') %>
+
+  <main>
 
   <h1>Your Shopping Cart</h1>
   <p id="cart-message"></p>
 
   <!-- (grid w/ image, name, radianites, stock, quantity) -->
-  <table id="cart-table" border="1" cellpadding="10" cellspacing="0">
-    <thead>
-      <tr>
-        <th>Image</th>
-        <th>Name</th>
-        <th>Radianites</th>
-        <th>Stock</th>
-        <th>Quantity</th>
-        <th>Action</th>
-      </tr>
-    </thead>
+  <table id="cart-table" border="0" cellpadding="10" cellspacing="0">  
     <tbody id="tbody"></tbody>
   </table>
 
   <h3 id="total-price"></h3>
 
   <button type="button" id="checkoutBtn" onclick="window.location.href='/checkout'">Checkout</button>
+
+  </main>
 
   <%- include('partials/footer') %>
 

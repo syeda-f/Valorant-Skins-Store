@@ -16,8 +16,9 @@ async function loadCart() {
     document.getElementById('cart-message').textContent = '';
 
     tbody.innerHTML = cart_item.map(c => `
-        <tr>
-            <td> <img src="${c.imageOne}" style="width:40%" alt="${c.skinName}"> </td>
+        
+        <tr class="cart-row">
+            <td> <img class="cart-img-cell" src="${c.imageOne}" style="width:40%" alt="${c.skinName}"> </td>
             <td> ${c.skinName} </td>
             <td style="align-items:center;"> <span> ${c.radianites} <img src="/images/radianites.png" alt="Radianites" width="15" height="15"> </span> </td>
             <td> ${c.stock} </td>
@@ -30,6 +31,7 @@ async function loadCart() {
                 <button type="button" onclick="deleteItem(${c.cartItemId})"> <img src="/images/delete.png" alt="Delete" width="30" height="30"> </button>
             </td>
         </tr>
+        
 `).join('');
     
 }
