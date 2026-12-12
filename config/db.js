@@ -1,6 +1,5 @@
 
 const mysql = require('mysql2');
-
 const conn = mysql.createPool({
    host: process.env.DB_HOST,
    user: process.env.DB_USER,
@@ -9,5 +8,6 @@ const conn = mysql.createPool({
    port: Number(process.env.DB_PORT)
 });
 
-//conn.close();
 module.exports = conn.promise();
+
+
