@@ -47,7 +47,7 @@ The project requires Node.js and a MySQL server.
 3. Create the database. **Note: this step deletes any existing tables of this project.**
  
    ```bash
-   mysql -u root -p < init-db.sql
+   mysql -u root -p -e "source init-db.sql"
    ```
 
 4. Create a `.env` file with the following settings:
